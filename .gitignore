@@ -1,0 +1,35 @@
+# 运行期隔离数据、进程锁、子仓旧 .git 备份与本地证据
+/data/
+/evidence/
+/HANDOFF.md
+.DS_Store
+*.log
+*.pid
+*.sock
+.env
+.env.*
+
+# Forum (Lobsters Rails 8) 本地依赖、缓存与密钥
+/forum/vendor/bundle/
+/forum/.bundle/
+/forum/log/
+/forum/tmp/
+/forum/storage/
+/forum/public/assets/
+/forum/node_modules/
+/forum/config/master.key
+/forum/config/credentials/*.key
+
+# Wiki (Gwern Hakyll) 编译产物、232MB 本地二进制缓存与旧站大体积遗留缓存
+/wiki/_site/
+/wiki/_cache/
+/wiki/build/.cache/
+/wiki/build/dist-newstyle/
+/wiki/images/
+/wiki/static/img/logo/halloween/
+/wiki/static/img/logo/*.psd
+/wiki/metadata/annotation/
+/wiki/metadata/annotations/
+/wiki/metadata/*.hs-bak
+/wiki/metadata/*.hs.html
+/wiki/metadata/auto.yaml.*

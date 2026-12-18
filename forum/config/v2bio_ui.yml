@@ -1,0 +1,524 @@
+# v2bio 定制界面双语受控词典（对齐 DESIGN.md D1–D5 规范，禁止在 ERB 视图内散写三元表达式）
+mast:
+  subtitle:
+    zh: "生物电交互社区"
+    en: "Bioelectric Community"
+
+nav:
+  discussions:
+    zh: "讨论"
+    en: "Forum"
+  wiki:
+    zh: "知识库"
+    en: "Library"
+  weekly:
+    zh: "周刊与精译"
+    en: "Digest & translations"
+  catalog:
+    zh: "工具目录"
+    en: "Tools & resources"
+  new_post:
+    zh: "+ 发起讨论"
+    en: "+ New discussion"
+  write_notebook:
+    zh: "+ 发起讨论"
+    en: "+ New discussion"
+  search:
+    zh: "搜索"
+    en: "Search"
+  lang_toggle:
+    zh: "中 / EN"
+    en: "EN / 中"
+  login:
+    zh: "登录"
+    en: "Login"
+
+lead:
+  eyebrow:
+    zh: "精选文章"
+    en: "Featured article"
+  title:
+    zh: "不靠精准贴片，前臂窄环怎么分出五指？"
+    en: "No precise placement: decoding five fingers from a band"
+  summary:
+    zh: "拆解微软研究院 CHI 2008 肌电交互奠基工作：肘下 8+2 路窄环、74 维轻量特征、防泄露连续块验证、五指抬起 95% 实测与四道产品化门槛。"
+    en: "Deep breakdown of Saponas et al. (CHI 2008): 8+2 forearm sEMG band, 74 lightweight features, leak-free block CV, 95% five-finger lift accuracy, and four wearable gaps."
+  cta:
+    zh: "阅读本篇"
+    en: "Read article"
+  replies_one:
+    zh: "条回复"
+    en: "reply"
+  replies_unit:
+    zh: "条回复"
+    en: "replies"
+  fig_caption:
+    zh: "图版 418　前臂背侧浅层肌肉"
+    en: "Fig. 418　Superficial muscles of posterior forearm"
+
+forum:
+  login_to_reply:
+    zh: "登录后回复"
+    en: "Log in to reply"
+  heading:
+    zh: "社区讨论"
+    en: "Community forum"
+  replies_one:
+    zh: "回复"
+    en: "reply"
+  replies_unit:
+    zh: "回复"
+    en: "replies"
+  empty_filtered:
+    zh: "这里暂时没有符合条件的讨论。"
+    en: "No discussions match these filters yet."
+  clear_filter:
+    zh: "查看全部讨论"
+    en: "View all discussions"
+  type_question:
+    zh: "提问"
+    en: "Question"
+  type_note:
+    zh: "实验手记"
+    en: "Lab note"
+  type_discussion:
+    zh: "讨论"
+    en: "Discussion"
+  trail_forum:
+    zh: "社区讨论"
+    en: "Forum"
+  replies_heading:
+    zh: "回复"
+    en: "Replies"
+  read_source:
+    zh: "阅读外部原文"
+    en: "Read external source"
+
+modes:
+  active:
+    zh: "最近活跃"
+    en: "Active"
+  unanswered:
+    zh: "待回应"
+    en: "Unanswered"
+  curated:
+    zh: "精选"
+    en: "Curated"
+
+nodes:
+  all:
+    zh: "全部"
+    en: "All"
+  semg:
+    zh: "肌电 EMG"
+    en: "EMG"
+  eog:
+    zh: "眼电 EOG"
+    en: "EOG"
+  eeg:
+    zh: "脑电 EEG"
+    en: "EEG"
+  hci:
+    zh: "多信号"
+    en: "Multimodal"
+  notebooks:
+    zh: "实验手记"
+    en: "Lab notes"
+  cross_donning:
+    zh: "跨佩戴重戴"
+    en: "#cross-donning"
+  pcb:
+    zh: "板卡与电极"
+    en: "PCB & Electrodes"
+  model:
+    zh: "划分与基模"
+    en: "Splits & Models"
+  curated:
+    zh: "精选"
+    en: "Curated"
+  newest:
+    zh: "最新首发 →"
+    en: "Newest →"
+
+footer:
+  non_medical:
+    zh: "v2bio　/　Bioelectric × Human Interface · 非医疗声明：严禁将未过电隔离门禁的采集板直接贴人体皮肤。"
+    en: "v2bio　/　Bioelectric × Human Interface · Non-Medical Notice: Never attach unisolated mains-powered boards to human skin."
+  norms:
+    zh: "讨论约定"
+    en: "Discussion guidelines"
+  about_safety:
+    zh: "电安全门禁"
+    en: "Safety gate"
+  invite_tree:
+    zh: "邀请树"
+    en: "Invite tree"
+  open_submit:
+    zh: "公开投稿"
+    en: "Submit 1st draft"
+  tags:
+    zh: "全部标签"
+    en: "Tags"
+  mod_log:
+    zh: "审核日志"
+    en: "Mod log"
+
+sidebar:
+  projects:
+    zh: "作品展示"
+    en: "Developer projects"
+  submit_project:
+    zh: "展示我的项目"
+    en: "Share a project"
+  recent_replies:
+    zh: "最近回复"
+    en: "Recent replies"
+  no_replies:
+    zh: "暂无最新回复。"
+    en: "No replies yet."
+  about_title:
+    zh: "关于 v2bio"
+    en: "About v2bio"
+  about_body:
+    zh: "一个研究生物电输入的小社区。交流用肌电、眼电和脑电做交互时遇到的问题，也欢迎还没跑通的失败记录与修正。"
+    en: "A focused community exploring muscle, eye, and brain signals as human interfaces. Open questions, failed runs, and corrections are welcome."
+  norms_link:
+    zh: "讨论约定"
+    en: "Community norms"
+  issue_title:
+    zh: "首期共创命题 · 腕带重戴"
+    en: "Issue #01 Prompt · Re-Donning"
+  issue_body:
+    zh: "「腕带摘下重戴后，手势还认得吗？」做板子的写电极位置，做算法的写测试划分，实际佩戴的人写失败与改口记录。"
+    en: "\"Does gesture recognition survive taking the wristband off and putting it back on?\" Three builders share hardware, split, and failure notebooks."
+  submit_draft:
+    zh: "公开提交首篇手记 →"
+    en: "Submit 1st notebook →"
+  invite_tree:
+    zh: "邀请树"
+    en: "Invite tree"
+  wiki_title:
+    zh: "共编词条与手册"
+    en: "Shared concepts & manual"
+  wiki_body:
+    zh: "从概念词条找到中英定义、适用边界与相关实验手记："
+    en: "Look up definitions, test boundaries, and linked lab notebooks:"
+  wiki_cross_donning:
+    zh: "跨佩戴泛化 (#cross-donning)"
+    en: "Cross-donning generalization"
+  wiki_manual:
+    zh: "《腕部肌电实验手册》"
+    en: "Wrist sEMG Field Manual"
+  wiki_glossary:
+    zh: "生物电受控中英词表"
+    en: "Controlled EN⇄ZH glossary"
+  wiki_weekly:
+    zh: "周刊与精译 #001"
+    en: "Digest & translations #001"
+  gate_title:
+    zh: "微信极客群 & Discord 门禁"
+    en: "WeChat & Discord Safety Gate"
+  gate_body:
+    zh: "作者约稿与入群分开：答对 1 道市电隔离安全题解锁实时交流群口令。"
+    en: "Author invitations and chat access are separate: pass 1 AC-mains isolation check to unlock the builder group."
+  gate_cta:
+    zh: "答 1 道电安全题进群 →"
+    en: "Take 1-question safety check →"
+
+profile:
+  trail_author:
+    zh: "作者"
+    en: "Author"
+  invited_prompt:
+    zh: "受邀约稿命题（首篇缘起）："
+    en: "Invited Question Prompt:"
+  all_posts:
+    zh: "查看全部文章与讨论"
+    en: "All posts by this author"
+  notebook_heading:
+    zh: "实验手记与发起的讨论 (Lab Notebook)"
+    en: "Lab Notebook & Discussions"
+  replies_heading:
+    zh: "近期回复"
+    en: "Recent replies"
+  comments_suffix:
+    zh: "回复"
+    en: "replies"
+  empty_notebooks:
+    zh: "这位作者暂未发表实验手记。"
+    en: "No lab notebooks published yet."
+  view_invite_tree:
+    zh: "查看社区邀请树 →"
+    en: "View community invite tree →"
+
+norms_page:
+  heading:
+    zh: "讨论约定"
+    en: "Discussion guidelines"
+  p1:
+    zh: "写出你观察到的现象，以及你目前的解释。引用他人的实验时附出处；遇到分歧，指出哪次实验能区分两种解释。"
+    en: "Describe what you observed and how you currently explain it. Cite the experiment you draw on; when explanations differ, ask what test would distinguish them."
+  p2:
+    zh: "欢迎失败记录和修正。邀请新成员时，带上一个你真的想问对方的问题；人体测试讨论须遵守市电隔离红线。"
+    en: "Failed runs and in-place corrections are welcome. Invite a contributor with a specific question you genuinely want answered, and observe AC-mains electrical isolation."
+  goya_alt:
+    zh: "戈雅版画中，人们把翼绑在四肢上飞行"
+    en: "Figures flying with wings strapped to their limbs"
+  goya_source:
+    zh: "戈雅 · 馆藏原图 (NGA)"
+    en: "Goya · National Gallery of Art"
+  cta_gate:
+    zh: "查看人体电安全门禁 (/gate) →"
+    en: "Bench electrical safety gate (/gate) →"
+  cta_wiki_about:
+    zh: "阅读完整社区章程 (/wiki-about/) →"
+    en: "Full charter & safety rules (/wiki-about/) →"
+
+tree_page:
+  heading:
+    zh: "公开邀请树"
+    en: "Community Invite Tree"
+  lead:
+    zh: "沿用 Lobsters 透明邀请树机制：点击任意成员可阅读其个人实验手记专栏与受邀约稿命题。"
+    en: "Transparent Lobsters-style invitation lineage: select any member to read their Lab Notebook and invited question prompt."
+  newest_label:
+    zh: "近期加入成员："
+    en: "Newest contributors:"
+
+login_page:
+  heading:
+    zh: "登录 v2bio"
+    en: "Sign in to v2bio"
+  readonly_notice:
+    zh: "站点当前处于只读维护模式。"
+    en: "The site is currently in read-only maintenance mode."
+  label_account:
+    zh: "邮箱或用户名"
+    en: "E-mail or Username"
+  label_pw:
+    zh: "密码"
+    en: "Password"
+  submit:
+    zh: "登录"
+    en: "Login"
+  forgot_prefix:
+    zh: "忘记密码或账号未激活？"
+    en: "Forgot your password or deactivated?"
+  forgot_link:
+    zh: "找回密码"
+    en: "Reset password"
+  invite_redeem_heading:
+    zh: "已有邀请码？激活新账号"
+    en: "Have an invite code? Activate account"
+  invite_redeem_label:
+    zh: "邀请码"
+    en: "Invite code"
+  invite_redeem_placeholder:
+    zh: "输入邀请码（或粘贴邀请链接）"
+    en: "Enter invite code (or paste invite URL)"
+  invite_redeem_submit:
+    zh: "使用邀请码注册"
+    en: "Continue with invite code"
+  invite_redeem_invalid:
+    zh: "请输入有效的邀请码。"
+    en: "Please enter a valid invite code."
+  invite_notice_title:
+    zh: "注册需要邀请码"
+    en: "Invite Code Required to Register"
+  invite_notice_lead:
+    zh: "v2bio 采用邀请制，暂不开放自由注册。获取邀请码有两条路径："
+    en: "v2bio is invite-only and does not offer open sign-up. There are two ways to get an invite code:"
+  invite_way_peer_prefix:
+    zh: "熟人邀请：在 "
+    en: "Peer invite: Check the "
+  invite_tree_link:
+    zh: "公开邀请树"
+    en: "Invite Tree"
+  invite_way_peer_suffix:
+    zh: " 中找到认识的现有作者，由对方发出邀请码。"
+    en: " to see if you know an existing contributor who can send you an invite code."
+  invite_way_open_prefix:
+    zh: "公开申请：暂未认识站内作者，可前往 "
+    en: "Open application: Submit your first lab notebook topic via "
+  request_invite_link:
+    zh: "公开投稿与首篇看稿入口"
+    en: "Open First-Notebook Submission"
+  invite_way_open_suffix:
+    zh: " 提交想写的第一篇实验或问题，看稿通过后由编辑发送邀请码。"
+    en: "; once reviewed, an editor will email you an invite code."
+  invite_gate_prefix:
+    zh: "如仅需加入微信群或 Discord 交流，无需邀请码，直接答完 "
+    en: "Joining the WeChat/Discord chat does not require an invite code — pass the "
+  invite_gate_link:
+    zh: "电安全准入题"
+    en: "Electrical Safety Check"
+  invite_gate_suffix:
+    zh: " 即可。"
+    en: " directly."
+  no_account_prefix:
+    zh: "还没有社区作者账号？可查阅 "
+    en: "Not a contributor yet? View the "
+  no_account_middle:
+    zh: " 或前往 "
+    en: " or submit a proposal via "
+
+search_page:
+  heading:
+    zh: "搜索讨论与回复"
+    en: "Search Discussions & Replies"
+  placeholder:
+    zh: "输入关键词（如 OpenEMG、cross-donning、ADS1298）"
+    en: "Search terms (e.g. OpenEMG, cross-donning, ADS1298)"
+  submit:
+    zh: "搜索"
+    en: "Search"
+  legend_what:
+    zh: "检索范围"
+    en: "Scope"
+  what_stories:
+    zh: "讨论与手记"
+    en: "Stories & Notes"
+  what_comments:
+    zh: "回复"
+    en: "Replies"
+  legend_order:
+    zh: "排序方式"
+    en: "Order"
+  order_newest:
+    zh: "最新时间"
+    en: "Newest"
+  order_relevance:
+    zh: "相关度"
+    en: "Relevance"
+  order_score:
+    zh: "精选权重"
+    en: "Score"
+  results_prefix:
+    zh: "共找到 "
+    en: "Found "
+  results_suffix:
+    zh: " 条匹配结果："
+    en: " matching results for: "
+  empty_cta:
+    zh: "没有匹配结果？发起一个新讨论 →"
+    en: "No matches? Start a new discussion →"
+  hints_title:
+    zh: "检索语法提示："
+    en: "Search syntax:"
+  hint_quotes:
+    zh: "多词精确短语请加英文引号，支持 FTS5 全文索引"
+    en: "Wrap multi-word phrases in quotes for exact FTS5 matching"
+  hint_tag:
+    zh: "按标签过滤示例：tag:semg 或 tag:cross-donning"
+    en: "Filter by tag: tag:semg or tag:cross-donning"
+  hint_author:
+    zh: "按作者过滤示例：submitter:mako 或 commenter:sara_fpc"
+    en: "Filter by author: submitter:mako or commenter:sara_fpc"
+
+gate:
+  page_title:
+    zh: "微信极客群与 Discord 电安全准入测评"
+    en: "WeChat & Discord Bench Safety Gate"
+  heading:
+    zh: "人体生物电安全准入题（解锁微信极客群与 Discord）"
+    en: "Mandatory Bench Electrical Safety Check (WeChat & Discord Access)"
+  note:
+    zh: "说明：写「实验手记」走成员带题邀请或公开首篇审稿（/invitations/request）；本道安全题仅用于进入实时微信极客群与 Discord，确保每位动烙铁和贴电极的群友守住人体隔离红线。"
+    en: "Note: Writing lab notebooks goes through Peer Invitations or Open Draft Review (/invitations/request). This safety check is strictly for entering the real-time WeChat & Discord hardware/algorithm groups."
+  question:
+    zh: "问：笔记本正插着非隔离两脚市电充电器时，能否直接用普通 USB 线连接自制 sEMG/EEG 采集板并把电极贴在人体皮肤上？"
+    en: "Q: While your laptop is plugged into an unisolated 2-prong AC wall charger, can you connect a DIY sEMG/EEG board via a standard USB cable and attach electrodes to human skin?"
+  opt_ldo:
+    zh: "A. 可以，只要板载 3.3V LDO 稳压正常就安全。"
+    en: "A. Yes, as long as the onboard 3.3V LDO regulator outputs clean voltage."
+  opt_isolated:
+    zh: "B. 严禁！必须拔掉市电改用纯电池/蓝牙无线运行，或串联医用级 USB 隔离器并配电极限流保护电阻。"
+    en: "B. Strictly forbidden! Unplug AC mains (run on battery/BLE) or insert a medical-grade USB isolator + series current-limiting resistors."
+  opt_rld:
+    zh: "C. 可以，把右腿驱动直接短接到数字地即可。"
+    en: "C. Yes, simply short Right-Leg Drive directly to digital ground."
+  submit:
+    zh: "提交核验"
+    en: "Verify Answer"
+  fail_reason:
+    zh: "回答错误：板载 3.3V LDO 无法隔离开关电源初次级耦合的市电共模漏电流！连接人体皮肤前必须拔掉非隔离充电器（纯电池/无线运行）或串联医用级 USB 隔离器，且电极回路须串限流保护电阻。"
+    en: "Incorrect: A 3.3V LDO does NOT isolate AC mains leakage current coupled across an unisolated wall charger! Run strictly on battery/BLE or insert a medical-grade USB isolator with series current-limiting resistors."
+
+invite_req:
+  heading:
+    zh: "公开投稿与首篇实验手记看稿入口"
+    en: "Open First-Notebook Submission"
+  intro_prefix:
+    zh: "如果你还没有认识 "
+    en: "If you don't yet know "
+  authors_link:
+    zh: "社区现有作者"
+    en: "existing community authors"
+  intro_middle:
+    zh: "，可以直接在此提交你想写的"
+    en: ", submit "
+  intro_bold:
+    zh: "第一篇生物电实验手记题目与硬件/算法背景"
+    en: "your first bioelectric lab notebook topic & hardware/algorithm setup"
+  intro_suffix:
+    zh: "（失败记录与负结果同样欢迎）。编辑看稿确认后会向你的邮箱发送作者邀请码。"
+    en: " here (failed runs and negative results are equally welcome). After editorial review, an author invitation will be sent to your email."
+  gate_note_prefix:
+    zh: "注：本入口用于申请成为实验手记作者；若只需加入微信极客群或 Discord 参与日常交流，请直接前往 "
+    en: "Note: This form is for applying as a lab notebook author; to join the real-time WeChat or Discord groups, go directly to "
+  gate_link:
+    zh: "电安全准入题 (/gate)"
+    en: "Safety Gate (/gate)"
+  label_name:
+    zh: "署名或称呼"
+    en: "Name / Handle"
+  label_email:
+    zh: "联系邮箱"
+    en: "E-mail"
+  label_memo:
+    zh: "拟写手记题目与参考链接"
+    en: "Proposed Notebook & URL"
+  placeholder_memo:
+    zh: "例：测试 Φ4mm 镀金弹针在 5 次摘戴下的底噪方差 + https://github.com/..."
+    en: "e.g., Noise variance of Φ4mm gold pogo pins across 5 re-donnings + https://github.com/..."
+  hint_memo:
+    zh: "附上 GitHub、个人博客或实验记录链接，首篇由编辑看稿通过后即可开通个人「实验手记」专栏。"
+    en: "Include a GitHub, blog, or bench log link; once reviewed, your personal Lab Notebook column is unlocked."
+  submit:
+    zh: "提交首篇看稿申请"
+    en: "Submit Notebook Proposal"
+
+invite_peer:
+  lead_bold:
+    zh: "带题约稿式邀请（Lobsters 邀请树 × LessWrong 实验手记）："
+    en: "Prompted Peer Invitation (Lobsters Tree × LessWrong Lab Notebook):"
+  lead_prefix:
+    zh: "邀请关系会公开展示在 "
+    en: "Invitation lineage appears publicly on the "
+  tree_link:
+    zh: "社区邀请树 (Invite Tree)"
+    en: "Community Invite Tree"
+  lead_middle:
+    zh: " 与受邀作者的个人主页上。相比发送空邀请码，建议"
+    en: " and on the author's profile. Rather than sending a blank invite, "
+  lead_strong:
+    zh: "连同一个具体的实验问题发出去"
+    en: "attach a concrete experimental question"
+  lead_suffix:
+    zh: "（邀请人默认成为该篇手记的第一位读者并追问关键细节）。"
+    en: " (as inviter, you serve as first reader to follow up on key bench details)."
+  label_email:
+    zh: "受邀作者邮箱"
+    en: "Author E-mail"
+  label_memo:
+    zh: "首篇约稿题目"
+    en: "Prompted Question"
+  placeholder_memo:
+    zh: "例：你上次说腕带摘下重戴就掉分，愿意写一篇实验手记吗？失败的那次也保留。"
+    en: "e.g., Last time your band score dropped after re-donning — want to write a lab notebook including the failed run?"
+  hint_memo:
+    zh: "该约稿命题将记录在作者「实验手记」主页，帮他写出第一篇真实记录。"
+    en: "Displayed on the author's Lab Notebook profile to anchor their first post."
+  submit:
+    zh: "发送约稿邀请"
+    en: "Send Prompted Invite"

@@ -1,0 +1,357 @@
+/* 阅读区与论坛共用纸色及字体；同步 Gwern 用于目录、表格、代码块、公式块和旁注的颜色。 */
+html:has(.press-wiki) {
+  --GW-body-background-color: var(--paper);
+  --GW-body-text-color: var(--ink);
+  --background-color: var(--paper);
+}
+body:has(.press-wiki) {
+  --GW-body-background-color: var(--paper);
+  --GW-body-text-color: var(--ink);
+  --background-color: var(--paper);
+  --GW-body-link-color: var(--ink);
+  --GW-body-link-visited-color: var(--green);
+  --GW-body-link-hover-color: var(--accent);
+  --GW-TOC-background-color: var(--paper);
+  --GW-TOC-border-color: var(--rule);
+  --GW-TOC-number-color: var(--green);
+  --GW-TOC-link-hover-color: var(--accent);
+  --GW-TOC-link-hover-background-color: var(--wash);
+  --GW-TOC-collapse-button-color: rgba(248, 245, 236, 0.85);
+  --GW-blockquote-background-color-level-one: var(--wash);
+  --GW-blockquote-background-color-level-two: #e3e1d5;
+  --GW-blockquote-background-color-level-three: #dbd8ca;
+  --GW-blockquote-border-color-level-one: var(--rule);
+  --GW-blockquote-border-color-level-two: var(--rule);
+  --GW-blockquote-border-color-level-three: var(--rule);
+  --GW-blockquote-border-color-level-four: var(--rule);
+  --GW-table-zebra-stripe-alternate-row-background-color: transparent;
+  --GW-table-row-horizontal-border-color: var(--rule);
+  --GW-table-border-color: var(--rule);
+  --GW-table-column-heading-hover-background-color: var(--wash);
+  --GW-table-sorted-column-heading-background-color: var(--wash);
+  --GW-table-sorted-column-heading-text-color: var(--ink);
+  --GW-table-sorted-column-heading-text-shadow-color: transparent;
+  --GW-code-element-background-color: var(--wash);
+  --GW-code-element-border-color: var(--rule);
+  --GW-pre-element-background-color: var(--wash);
+  --GW-pre-element-border-color: var(--rule);
+  --GW-pre-element-scrollbar-track-color: var(--wash);
+  --GW-math-block-background-color: var(--wash);
+  --GW-math-block-background-color-flash: var(--paper);
+  --GW-collapse-abstract-blockquote-hover-color: var(--wash);
+  --GW-collapse-disclosure-button-color: var(--wash);
+  --GW-collapse-disclosure-button-hover-color: #e3e1d5;
+  --GW-admonition-note-background-color: var(--wash);
+  --GW-admonition-tip-background-color: var(--wash);
+  --GW-popups-popup-background-color: var(--paper);
+  --GW-popups-popup-title-bar-background-color: var(--paper);
+  --GW-popups-popup-border-color: var(--rule);
+  --GW-popins-popin-background-color: var(--paper);
+  --GW-popins-popin-title-bar-background-color: var(--paper);
+  --GW-popins-popin-border-color: var(--rule);
+  --GW-popframes-object-popframe-background-color: var(--paper);
+  --GW-extracts-options-dialog-backdrop-background-color: rgba(248, 245, 236, 0.95);
+  --GW-iframe-background-color: var(--paper);
+  --GW-sans-serif-font-stack: var(--press-sans);
+}
+body:has(.press-wiki) main { width: auto; max-width: 780px; margin: 0 auto; padding: 0; }
+body:has(.press-wiki) main article { margin: 0; font: 17px/1.85 var(--press-sans); }
+body:has(.press-wiki) main article > header { text-align: left; padding: 0; margin: 0 0 18px; }
+body:has(.press-wiki) main article > header h1 {
+  max-width: 100%; font: 700 clamp(30px, 3.9vw, 48px)/1.2 var(--press-serif);
+  letter-spacing: -.035em; margin: 0; padding: 0; text-align: left;
+}
+body:has(.press-wiki) :is(.press-head, #markdownBody, #page-metadata, #TOC) a {
+  text-shadow: none; background-image: none;
+}
+body:has(.press-wiki) #markdownBody a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: .18em; }
+body:has(.press-wiki) #markdownBody a:hover { color: var(--accent); text-decoration-color: currentColor; }
+body:has(.press-wiki) #markdownBody :is(h1,h2,h3) { color: var(--ink); text-transform: none; text-align: left; font-variant: normal; letter-spacing: -.015em; padding-inline: 0; margin-inline: 0; }
+body:has(.press-wiki) #markdownBody :is(h1,h2) { font: 700 clamp(23px,2.4vw,31px)/1.4 var(--press-serif); }
+body:has(.press-wiki) #markdownBody :is(h1,h2) > a { text-decoration: none; }
+body:has(.press-wiki) #markdownBody :is(p, li) { text-align: start; text-indent: 0; hyphens: manual; }
+body:has(.press-wiki) #markdownBody .dropcap { all: unset; }
+body:has(.press-wiki) #page-metadata { text-align: left; margin: 0 0 20px; color: var(--green); }
+body:has(.press-wiki) #page-metadata .page-description p { font: 16px/1.65 var(--press-sans); margin: 0 0 .5rem; }
+body:has(.press-wiki) #page-metadata .page-metadata-fields { font: 13px/1.6 var(--press-mono); }
+body:has(.press-wiki) #TOC {
+  float: none; width: auto; max-width: none; margin: 0 0 1.4rem; padding: 12px 0;
+  border: solid var(--rule); border-width: 1px 0; box-shadow: none;
+  font: 15px/1.55 var(--press-sans);
+}
+body:has(.press-wiki) #TOC a { color: var(--ink); font-weight: 500; }
+body:has(.press-wiki) #markdownBody .abstract { margin: 0 0 1.3em; }
+body:has(.press-wiki) #markdownBody .abstract blockquote { margin: 0; padding: .25em 0 .25em 1em; background: transparent; border: 0; border-left: 2px solid var(--accent); box-shadow: none; color: var(--ink); }
+body:has(.press-wiki) #markdownBody .abstract p { font: 17px/1.85 var(--press-sans); font-variant: normal; }
+body:has(.press-wiki) #markdownBody :is(td,th) { color: var(--ink); }
+body:has(.press-wiki) #markdownBody table p { font-size: .94em; }
+body:is(.press-library,.press-catalog) main { max-width: none; }
+body:is(.press-library,.press-catalog,.press-weekly-archive) :is(#TOC,#page-metadata) { display: none; }
+body:is(.press-library,.press-catalog) #markdownBody { display: block; }
+body:is(.press-library,.press-catalog) #markdownBody [hidden] { display: none; }
+#markdownBody .library-spread { display: grid; grid-template-columns: minmax(210px, .82fr) minmax(0, 1.6fr); gap: clamp(24px,5vw,80px); padding: 24px 0; border-block: 1px solid var(--rule); align-items: center; }
+body.press-library #markdownBody .field-jacket {
+  display: grid; grid-template-rows: auto 1fr auto; gap: 10px; padding: 22px 26px;
+  background: var(--jacket); color: var(--plate-type); text-decoration: none; box-shadow: inset 7px 0 rgb(0 0 0 / .13);
+}
+#markdownBody .field-jacket span[lang] { font: 36px/1.03 Georgia,serif; letter-spacing: -.04em; }
+#markdownBody .field-jacket img { width: 100%; height: clamp(105px,12vw,165px); object-fit: contain; }
+#markdownBody .field-jacket .small { border-top: 1px solid; padding-top: 6px; font: 12px/1.5 var(--press-mono); }
+#markdownBody .field-contents { max-width: 620px; }
+body.press-library #markdownBody :is(h2,p) { margin: 0; }
+#markdownBody .field-contents > p { padding: .7em 0; color: var(--green); }
+body.press-library #markdownBody .volume { display: flex; gap: 1.25em; align-items: baseline; padding: .55em 0; border-bottom: 1px solid var(--rule); text-decoration: none; }
+#markdownBody .volume .small, #markdownBody .resource-row .small { font: 12px/1.6 var(--press-mono); color: var(--green); }
+#markdownBody .library-index { margin: 24px 0; }
+#markdownBody .term-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 5%; }
+#markdownBody .term-item { padding: .85em 0; border-bottom: 1px solid var(--rule); }
+#markdownBody .library-index p { color: var(--green); font: 15px/1.6 var(--press-sans); }
+#markdownBody .library-links, #markdownBody .resource-controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+#markdownBody .library-links { font-size: 14px; }
+#markdownBody .resource-controls { padding: 12px 0; border-block: 1px solid var(--rule); gap: 8px; }
+#markdownBody .resource-controls :is(input,select) { color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 2px; padding: 9px 12px; font: 15px/1.5 var(--press-sans); min-width: 0; }
+#markdownBody .resource-controls input { flex: 1 1 15em; }
+body.press-catalog #markdownBody .resource-section h2 { margin: 1em 0 0; border-bottom: 2px solid var(--ink); padding-bottom: .25em; }
+#markdownBody .resource-row { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 2px 24px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+body.press-catalog #markdownBody .resource-row h3 { font: 700 25px/1.3 var(--press-serif); margin: 2px 0; }
+#markdownBody .resource-row :is(small,h3,p,details) { grid-column: 1; margin: 0; }
+#markdownBody .resource-row summary { cursor: pointer; font-size: 14px; color: var(--green); }
+#markdownBody .resource-row details p { font-size: 15px; }
+#markdownBody .resource-links { grid-column: 2; grid-row: 2 / 4; align-self: center; display: flex; gap: 12px; font-size: 14px; }
+#markdownBody .resource-empty button { color: var(--accent); background: none; border: 0; font: inherit; text-decoration: underline; cursor: pointer; }
+@media(max-width: 650px) {
+  #markdownBody .library-spread, #markdownBody .term-list, #markdownBody .resource-row { grid-template-columns: minmax(0,1fr); }
+  body.press-library #markdownBody .field-jacket { grid-template: auto auto / 1fr 1fr; padding: 17px 20px; }
+  #markdownBody .field-jacket span { font-size: 26px; }
+  #markdownBody .field-jacket img { grid-column: 2; grid-row: 1/3; height: 90px; }
+  #markdownBody .field-jacket .small { font-size: 10px; }
+  #markdownBody .resource-links { grid-column: 1; grid-row: auto; }
+  #markdownBody .resource-controls input { flex-basis: 100%; }
+}
+
+/* Pandoc 为行内链接和标题生成段落、章节外壳，布局仍按目录条目对齐。 */
+#markdownBody .resource-controls > p, #markdownBody .resource-links > p, #markdownBody .library-links > p, #markdownBody .resource-row > section { display: contents; }
+#markdownBody .resource-row > p:first-child { grid-column: 1 / -1; }
+body.press-catalog #markdownBody .resource-row h3 a { text-decoration: none; }
+body.press-catalog #markdownBody .resource-row summary p { display: inline; }
+body.press-library #markdownBody .library-spread > p { margin: 0; }
+body.press-library #markdownBody .volume .small { min-width: 4em; }
+html:has(.press-wiki) { background-color: var(--paper); }
+body:has(.press-wiki) .press-head { display: block; margin: 0 0 30px; padding: 0; }
+body.press-library main article > header { display: block; }
+body:has(.press-wiki) :is(#markdownBody, #page-metadata, #TOC, .press-head) a :is(span,em,strong,small,img) { text-shadow: none; background-image: none; }
+body.press-library #markdownBody .field-jacket img { background: transparent; filter: none; box-shadow: none; border: 0; mix-blend-mode: normal; }
+body:has(.press-wiki) #page-metadata :is(.page-description p,.page-metadata-fields) { text-align: left; }
+body.press-library #markdownBody .field-jacket :is(figure,.image-wrapper,.figure-outer-wrapper) { margin: 0; padding: 0; background: transparent; border: 0; filter: none; }
+body.press-library #markdownBody .field-jacket .image-wrapper::before,
+body.press-library #markdownBody .field-jacket .image-wrapper::after { content: none; }
+body:has(.press-wiki) #footer :is(a,a *) { color: var(--green); background-image: none; text-shadow: none; }
+@media(max-width: 650px) {
+  #markdownBody .field-jacket figure { grid-column: 2; grid-row: 1/3; align-self: center; min-width: 0; }
+  #markdownBody .field-jacket .small { grid-column: 1; grid-row: 2; }
+}
+body:has(.press-wiki) #page-metadata .page-metadata-fields { justify-content: flex-start; }
+body.press-library #markdownBody .field-jacket .image-wrapper { outline: 0; box-shadow: none; }
+@media(max-width:650px) {
+  #markdownBody .field-jacket span[lang] { font-size: 25px; }
+  body:has(.press-wiki) #TOC ul { column-count: 1; }
+}
+/* 统一采用纸本三线表样式，屏蔽 Gwern 默认灰底斑马纹、强行等宽列与竖向裁切。 */
+body:has(.press-wiki) #markdownBody .table-wrapper { max-width: 100%; border: 0; margin: 1.25em 0; }
+body:has(.press-wiki) #markdownBody .table-scroll-wrapper { max-height: none; overflow-y: visible; overflow-x: auto; overscroll-behavior: auto; }
+body:has(.press-wiki) #markdownBody table {
+  width: 100%; border-collapse: collapse; table-layout: auto;
+  font-size: 15px; line-height: 1.65; border: 0; border-bottom: 1.5px solid var(--ink);
+}
+body:has(.press-wiki) #markdownBody table col { width: auto !important; }
+body:has(.press-wiki) #markdownBody table thead,
+body:has(.press-wiki) #markdownBody table th {
+  position: static; background-color: transparent; color: var(--ink);
+  text-shadow: none; font-weight: 700;
+  border-inline: 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink);
+}
+body:has(.press-wiki) #markdownBody table tbody tr,
+body:has(.press-wiki) #markdownBody table tbody tr:nth-child(odd),
+body:has(.press-wiki) #markdownBody table tbody tr:nth-child(even) { background-color: transparent; }
+body:has(.press-wiki) #markdownBody table :is(td, th) {
+  padding: 10px 16px 10px 0; border-inline: 0; border-bottom: 1px solid var(--rule);
+  background-color: transparent; vertical-align: top; text-align: left;
+}
+body:has(.press-wiki) #markdownBody table :is(td, th):last-child { padding-right: 0; }
+body:has(.press-wiki) #markdownBody table p { margin: 0; font-size: inherit; line-height: inherit; }
+
+/* 索引与目录继续铺开；文章留出稳定的阅读栏和页边章节位置。 */
+body:has(.press-wiki):not(.press-library, .press-catalog, .press-weekly-archive) {
+  & main { max-width: var(--reading-width); }
+  & main article > header h1 { font: var(--reading-title); }
+  & #markdownBody { font: var(--reading-size)/var(--reading-leading) var(--press-sans); }
+  & #markdownBody p { margin-block: 0 1em; line-height: inherit; }
+  & #markdownBody :is(td, th) p { margin-block: .2em; }
+  & #markdownBody :is(section.level1, section.level2) { scroll-margin-top: 1.6rem; }
+  & #markdownBody section > :is(h1,h2,h3) {
+    border: 0; margin: 1.65em 0 .6em; padding: 0; line-height: 1.4; text-wrap: pretty;
+  }
+  & #markdownBody p a:not(.footnote-ref) { color: var(--accent); text-decoration-color: currentColor; }
+  & #markdownBody .abstract blockquote { margin: .35em 0 1.1em; padding: 0 0 0 1em; }
+  & #markdownBody .abstract p { font: inherit; margin: 0; }
+  & #page-metadata { margin-bottom: 1.3rem; }
+  & #page-metadata .page-description p { max-width: 40em; line-height: 1.7; }
+  & #page-metadata .page-metadata-fields { gap: .5em; }
+}
+/* 复用 Pandoc 生成的目录链接。用原生 disclosure 同时支持触摸和键盘。 */
+.press-outline { margin-bottom: 1.25rem; }
+.press-outline details { background: var(--paper); border-block: 1px solid var(--rule); }
+.press-outline summary { padding: .65em 0; cursor: pointer; color: var(--green); font: 600 14px/1.4 var(--press-sans); }
+.press-outline summary:focus-visible, .press-outline a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+body:has(.press-wiki) .press-outline #TOC {
+  position: static; float: none; margin: 0; padding: 0 0 .7em; height: auto; min-width: 0; border: 0;
+  background: transparent; font: 14px/1.6 var(--press-sans);
+}
+body:has(.press-wiki) .press-outline #TOC > ul { max-height: none; overflow: visible; column-count: 1; margin: 0; }
+body:has(.press-wiki) .press-outline #TOC :is(li,a) { line-height: 1.6; }
+body:has(.press-wiki) .press-outline #TOC a { display: inline-block; padding-block: .18em; }
+body:has(.press-wiki) .press-outline #TOC::before, .press-outline #TOC .toc-collapse-toggle-button { display: none; }
+@media screen and (min-width: 1160px) {
+  .press-outline { position: sticky; top: 2rem; height: 0; margin: 0; }
+  .press-outline details { position: absolute; right: calc(100% + 42px); width: min(12rem, calc((100vw - var(--reading-width))/2 - 64px)); max-height: 78vh; overflow-y: auto; border-bottom: 0; }
+}
+
+/* 导航末尾只留文字入口；展开占用正常行高，不叠在刊头、目录或文章上。 */
+.press-reading-controls #page-toolbar { display: none !important; }
+.press-reading-controls .press-nav { flex-wrap: wrap; }
+.press-settings-toggle {
+  margin-inline-start: auto; padding: .5em 0; min-height: 44px;
+  background: transparent; border: 0; color: var(--green);
+  font: inherit; font-size: 14px; cursor: pointer;
+}
+.press-settings-toggle:is(:hover,[aria-expanded="true"]) { color: var(--accent); text-decoration: underline; text-underline-offset: .25em; }
+#press-reading-settings:not([hidden]) {
+  display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap;
+  gap: .6em 1.5em; padding: .8em 0; border-bottom: 1px solid var(--rule);
+  color: var(--green); font: 14px/1.5 var(--press-sans);
+}
+#press-reading-settings label { display: inline-flex; align-items: center; gap: .5em; }
+#press-reading-settings select { background: var(--paper); color: var(--ink); font: inherit; border: 1px solid var(--rule); padding: .3em; }
+#press-reading-settings a { text-decoration: underline; text-underline-offset: .2em; padding: .5em 0; }
+.press-wiki :is(.press-settings-toggle, select):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media(max-width: 720px) {
+  .press-settings-toggle { font-size: inherit; margin-inline-start: 0; }
+  #press-reading-settings:not([hidden]) { justify-content: flex-start; }
+  #press-reading-settings select { min-height: 44px; }
+}
+@media print {
+  .press-settings-toggle, #press-reading-settings:not([hidden]) { display: none; }
+}
+
+/* 目录铺满全站 1144px 内容网格，与刊头和知识库左轴完全对齐；进入正文后封面缩为刊号旁的小图。 */
+body.press-weekly-archive main { max-width: none; }
+body.press-weekly-archive #page-metadata { display: none; }
+.issue-shelf { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 36px; margin: 24px 0 48px; }
+body.press-weekly-archive #markdownBody a.issue-card { display: grid; align-content: start; gap: 6px; text-decoration: none; }
+.issue-shelf > p { display: contents; }
+.issue-card img, .issue-heading img { display: block; width: 100%; height: auto; }
+.issue-card .issue-number, .issue-heading small, .issue-back { color: var(--green); font: 13px/1.6 var(--press-mono); }
+.issue-card .issue-number { margin-top: 9px; }
+.issue-card .issue-title { color: var(--ink); font: 700 clamp(21px,2.2vw,30px)/1.4 var(--press-serif); }
+.issue-card:hover .issue-title, .issue-card:focus-visible .issue-title { color: var(--accent); text-decoration: underline; text-underline-offset: .14em; }
+.issue-card span:not(.issue-number, .issue-title) { color: var(--green); font: 16px/1.65 var(--press-sans); }
+.issue-heading { display: grid; align-items: center; grid-template-columns: 1fr 124px; gap: 20px; }
+.issue-heading img { grid-column: 2; grid-row: 1; }
+.issue-heading > div { grid-column: 1; grid-row: 1; }
+.issue-heading .issue-back { color: var(--accent); text-underline-offset: .18em; }
+.issue-heading small { margin-inline-start: 1em; }
+@media(max-width: 650px) {
+  .issue-shelf { grid-template-columns: 1fr; gap: 28px; }
+  .issue-heading { grid-template-columns: 1fr 74px; gap: 10px; }
+}
+/* 屏蔽 Gwern 封图页边距、全站链接图标（含 gwern 哥特体 G 标）、前置竖钩、英文年份下标（ya）与右下返回按钮。 */
+#markdownBody .issue-card figure { width: 100%; max-width: 100%; margin: 0; }
+#markdownBody .issue-card :is(.figure-outer-wrapper, .image-wrapper) { display: block; padding: 0; border: 0; outline: 0; filter: none; }
+#markdownBody .link-icon-hook,
+#markdownBody .indicator-hook,
+#markdownBody .indicator-hook::before,
+span.date-range sub,
+#back-to-top { display: none !important; }
+#markdownBody a.has-indicator-hook { margin-left: 0 !important; }
+#markdownBody a.has-icon { margin-right: 0 !important; }
+span.date-range .subsup { margin: 0 !important; }
+span.date-range .subsup sup { top: -0.15em !important; }
+
+/* 周刊与长文正文插图：去掉 Gwern 默认灰框、白底图注条与悬停重阴影，与纸本阅读栏平齐。 */
+body:has(.press-wiki):not(.press-library, .press-catalog, .press-weekly-archive) #markdownBody figure {
+  width: 100%;
+  max-width: 100%;
+  margin: 1.85rem 0 2rem;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+body:has(.press-wiki):not(.press-library, .press-catalog, .press-weekly-archive) #markdownBody figure :is(.figure-outer-wrapper, .image-wrapper, .caption-wrapper) {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  filter: none;
+}
+body:has(.press-wiki):not(.press-library, .press-catalog, .press-weekly-archive) #markdownBody figure .image-wrapper::before {
+  content: none;
+}
+body:has(.press-wiki):not(.press-library, .press-catalog, .press-weekly-archive) #markdownBody figure img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border: 0;
+  border-block: 1px solid var(--rule);
+  outline: 0;
+  box-shadow: none;
+  filter: none;
+  background: var(--paper);
+}
+body:has(.press-wiki):not(.press-library, .press-catalog, .press-weekly-archive) #markdownBody figure figcaption {
+  margin: .6rem 0 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  color: var(--green);
+  font: 13.5px/1.6 var(--press-sans);
+  text-align: left;
+}
+body:has(.press-wiki):not(.press-library, .press-catalog, .press-weekly-archive) #markdownBody figure figcaption p {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+}
+.podcast-player {
+  margin: 1.4rem 0 1.8rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--rule);
+  background: var(--paper-2, var(--paper));
+}
+.podcast-player p {
+  margin: 0 0 .55rem;
+}
+.podcast-player p:last-child {
+  margin: .45rem 0 0;
+  color: var(--green);
+}
+.podcast-player audio {
+  display: block;
+  width: 100%;
+}
+.podcast-player video {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  background: var(--paper);
+}

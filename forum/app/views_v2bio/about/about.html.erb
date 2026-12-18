@@ -1,0 +1,28 @@
+<nav class="v2bio-page-trail" aria-label="Breadcrumb">
+  <a href="/"><%= v2bio_t("forum.trail_forum") %></a>
+  <span aria-hidden="true">/</span>
+  <span><%= v2bio_t("norms_page.heading") %></span>
+</nav>
+
+<article class="v2bio-box">
+  <h1>v2bio · <%= v2bio_t("norms_page.heading") %></h1>
+
+  <div class="v2bio-guide-layout">
+    <div class="v2bio-prose">
+      <p><%= v2bio_t("norms_page.p1") %></p>
+      <p><%= v2bio_t("norms_page.p2") %></p>
+      <div class="v2bio-inline-actions">
+        <a class="v2bio-btn-outline" href="/gate"><%= v2bio_t("norms_page.cta_gate") %></a>
+        <a class="v2bio-btn-outline" href="/wiki-about/"><%= v2bio_t("norms_page.cta_wiki_about") %></a>
+      </div>
+    </div>
+
+    <figure class="v2bio-archive-print">
+      <img width="800" height="561" src="/skin-assets/goya-flight.jpg" alt="<%= v2bio_t('norms_page.goya_alt') %>">
+      <figcaption>
+        <span class="v2bio-print-sig" lang="es">Modo de volar</span>
+        <a href="https://www.nga.gov/artworks/39846-modo-de-volar-way-flying"><%= v2bio_t("norms_page.goya_source") %></a>
+      </figcaption>
+    </figure>
+  </div>
+</article>

@@ -1,0 +1,83 @@
+$if(weekly-press)$
+$partial("static/template/weekly.html")$
+$else$
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Inlined head (Hakyll static/include/inlined-head.html) -->
+  $inlined-head$
+
+  <meta name="title" content="$title-escaped$">
+  <meta name="og:title" content="$title-escaped$">
+  <meta name="og:site_name" content="v2bio">
+  <meta name="og:type" content="article">
+  $if(description-escaped)$<meta name="description" content="$description-escaped$">
+  <meta name="og:description" content="$description-escaped$">$endif$
+  <meta name="page-body-classes" content="page-$safe-url$ $css-extension$">
+  <meta name="color-scheme" content="light">
+
+  $if(author)$
+  <title>$title-plain$ · $author$ · v2bio</title>
+  $else$
+  <title>$title-plain$ · v2bio · 生物电交互社区</title>
+  $endif$
+
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64" href="/brand/v2bio-mark.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/brand/v2bio-mark.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/brand/v2bio-touch.png">
+  <link rel="stylesheet" href="/skin-assets/collections.css?v=5b04487583eb">
+  <link rel="stylesheet" href="/static/css/v2bio-wiki.css?v=b4b987f80c6f">
+  <script defer src="/skin-assets/collections.js?v=8c45c6428db4"></script>
+  <script defer src="/static/js/v2bio-wiki-ui.js?v=d2fc1facf93c"></script>
+$if(discussion-id)$<link rel="stylesheet" href="/press/article-comments.css">$endif$
+</head>
+
+<body class="v2bio-wiki-body page-$safe-url$ $css-extension$$page-created-recently$">
+  $inlined-asset-links$
+
+  <main id="v2bio-wiki-main">
+    <a id="skip-to-content-link" href="#markdownBody">Skip to main content</a>
+
+    $navbar$
+
+    <div id="v2bio-collection-mount"></div>
+
+    <article id="v2bio-wiki-article" class="v2bio-wiki-reader">
+      <header class="v2bio-reader-head">
+        <div class="v2bio-eyebrow" id="v2bio-wiki-eyebrow">知识库</div>
+        <h1>$title$</h1>
+        $if(description)$<p class="v2bio-wiki-desc">$description$</p>$endif$
+        <div class="v2bio-lang-note" id="v2bio-source-lang-note" hidden></div>
+      </header>
+
+      $if(index)$ $else$
+      <div class="markdownBody v2bio-meta-strip" id="page-metadata">
+        $if(tagsHTML)$ $tagsHTML$ $endif$
+        <div class="page-metadata-fields">
+          $if(author)$<span class="page-author">作者: <em>$author$</em></span>$endif$
+          $if(date-range-HTML)$<span class="page-date-range">$date-range-HTML$</span>$endif$
+          <span class="page-status">状态: <em>$status-plus-progress$</em></span>
+        </div>
+      </div>
+      $endif$
+
+      $body$
+      </div>
+    $partial("static/template/article-comments.html")$
+    </article>
+
+    $if(placeholder)$ $else$
+    $footer$
+    $endif$
+    <div id="footer-decoration-container" hidden aria-hidden="true"></div>
+  </main>
+
+  $if(error404)$<script src="/static/js/404-guesser.js" defer></script>$endif$
+  $if(placeholder)$<script>GW.refMappingFileVersion = "$refMapTimestamp$";</script>$endif$
+</body>
+</html>
+
+$endif$

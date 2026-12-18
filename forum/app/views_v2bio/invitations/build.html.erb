@@ -1,0 +1,34 @@
+<div class="v2bio-section-page">
+  <nav class="v2bio-page-trail" aria-label="Breadcrumb">
+    <a href="/"><%= v2bio_t("forum.trail_forum") %></a>
+    <span aria-hidden="true">/</span>
+    <span><%= v2bio_t("footer.open_submit") %></span>
+  </nav>
+  <h1><%= v2bio_t("invite_req.heading") %></h1>
+  <div class="v2bio-box v2bio-box-narrow">
+  <p>
+    <%= v2bio_t("invite_req.intro_prefix") %><%= link_to v2bio_t("invite_req.authors_link"), users_tree_path %><%= v2bio_t("invite_req.intro_middle") %><strong><%= v2bio_t("invite_req.intro_bold") %></strong><%= v2bio_t("invite_req.intro_suffix") %>
+  </p>
+  <p>
+    <em><%= v2bio_t("invite_req.gate_note_prefix") %><a href="/gate"><%= v2bio_t("invite_req.gate_link") %></a>.</em>
+  </p>
+
+  <%= form_with model: @invitation_request, url: create_invitation_by_request_path do |f| %>
+    <div class="labelled_grid">
+      <%= f.label :name, v2bio_t("invite_req.label_name") %>
+      <%= f.text_field :name, required: true %>
+
+      <%= f.label :email, v2bio_t("invite_req.label_email") %>
+      <%= f.email_field :email, inputmode: :email, autocapitalize: :off, required: true %>
+
+      <%= f.label :memo, v2bio_t("invite_req.label_memo") %>
+      <div>
+        <%= f.text_field :memo, autocapitalize: :off, placeholder: v2bio_t("invite_req.placeholder_memo") %>
+        <span class="hint"><%= v2bio_t("invite_req.hint_memo") %></span>
+      </div>
+    </div>
+
+    <%= f.submit v2bio_t("invite_req.submit") %>
+  <% end %>
+  </div>
+</div>

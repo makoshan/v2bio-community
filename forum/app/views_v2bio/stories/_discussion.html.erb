@@ -1,0 +1,23 @@
+<section id="discussion" class="v2bio-discussion" data-discussion-id="<%= @story.short_id %>">
+  <h2><%= v2bio_t("forum.replies_heading") %> <em><%= @story.comments_count %></em></h2>
+  <% @comments.each_thread(@merged_stories) do |ms, thread| %>
+    <% next unless ms.can_be_seen_by_user?(@user) %>
+    <ol class="comments comments1">
+      <% if ms.accepting_comments? %>
+        <% if @user %>
+          <li class="comments_subtree"><%= render partial: "comments/commentbox", locals: { comment: ms.comments.build, story: ms } %></li>
+        <% else %>
+          <li><%= link_to v2bio_t("forum.login_to_reply"), login_path(discussion: ms.short_id, from: (@v2bio_embedded ? "article" : nil)), class: "v2bio-reply-login" %></li>
+        <% end %>
+      <% end %>
+      <li class="comments_subtree" id="comments-<%= ms.short_id %>">
+        <%= render partial: "comments/threads", locals: {
+          thread: thread,
+          story: ms,
+          ribbon: @ribbon,
+          read_by_notifications: @read_by_notifications
+        } %>
+      </li>
+    </ol>
+  <% end %>
+</section>

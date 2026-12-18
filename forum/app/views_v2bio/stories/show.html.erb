@@ -1,0 +1,52 @@
+<% if @v2bio_embedded %>
+  <%= render "stories/discussion" %>
+<% else %>
+<% if @story.is_gone? %>
+  <%= render partial: "stories/missing", locals: { story: @story, moderation: @moderation } %>
+<% end %>
+
+<%
+  raw_title = @story.title.to_s
+  bilingual_match = raw_title.match(/\A(.+?)\s+[（(]([A-Za-z][^()（）]+)[)）]\z/)
+  main_heading = bilingual_match ? bilingual_match[1] : raw_title
+  en_sub = bilingual_match ? bilingual_match[2] : nil
+  tag_names = @story.tags.map(&:tag)
+  post_type_key = tag_names.include?("notebook") ? "forum.type_note" : (raw_title.end_with?("？", "?") ? "forum.type_question" : "forum.type_discussion")
+%>
+
+<nav class="v2bio-page-trail" aria-label="Breadcrumb">
+  <a href="/"><%= v2bio_t("forum.trail_forum") %></a>
+  <span aria-hidden="true">/</span>
+  <span><%= v2bio_t(post_type_key) %></span>
+</nav>
+
+<article id="story_<%= @story.short_id %>" data-shortid="<%= @story.short_id %>" class="v2bio-entry">
+  <header class="v2bio-entry-header">
+    <h1><a class="u-url" href="<%= Routes.title_path(@story) %>"><%= main_heading %></a></h1>
+    <% if en_sub %>
+      <p class="v2bio-translation" lang="en"><%= en_sub %></p>
+    <% end %>
+    <div class="v2bio-post-signature byline">
+      <%= link_to "@#{@story.user.username}", user_path(@story.user), class: "u-author h-card" %>
+      <span><%= how_long_ago_label(@story.created_at) %></span>
+      <a href="#discussion"><%= v2bio_replies_label(@story.comments_count) %></a>
+      <%= render partial: "stories/tags", locals: { story: @story } %>
+    </div>
+  </header>
+
+  <div class="story_content v2bio-prose">
+    <% if @story.url.present? %>
+      <p><a href="<%= @story.url %>" rel="ugc noreferrer"><%= v2bio_t("forum.read_source") %> (<%= @story.domain&.domain || @story.url %>) →</a></p>
+    <% end %>
+    <% if @story.markeddown_description.present? %>
+      <div class="story_text" id="story_text">
+        <%= @story.markeddown_description %>
+      </div>
+    <% end %>
+  </div>
+
+  <% if !@story.previewing %>
+    <%= render "stories/discussion" %>
+  <% end %>
+</article>
+<% end %>

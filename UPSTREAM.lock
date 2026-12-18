@@ -1,0 +1,10 @@
+# v2bio 上游基线锁（单仓一体 Monorepo + 零侵入覆盖层架构）
+lobsters_upstream_repo=https://github.com/lobsters/lobsters.git
+lobsters_fork_base=959521a6fb
+lobsters_latest_fetched=959521a6fb
+gwern_upstream_repo=https://github.com/gwern/gwern.net.git
+gwern_latest_fetched=28f8f10a69
+gwern_compiler_repo=https://github.com/makoshan/makoshan.github.io.git
+gwern_compiler_commit=1c11e2d8929d20a40f582876a510242d23e56285
+# 与下列源码配套完成站点验收的本机 arm64 构建工具指纹
+gwern_compiler_binary_1c11e2d8929d20a40f582876a510242d23e56285=ca09c0455decfc27eff5825d3685ab2349c75bf56bd3e81df524b2592d4bc195

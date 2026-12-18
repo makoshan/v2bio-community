@@ -1,0 +1,51 @@
+{
+  "ignored_warnings": [
+    {
+      "warning_type": "File Access",
+      "warning_code": 16,
+      "fingerprint": "441fa70d868e3b1b7eabd502bd34fd802955cb5016678eea7a63c8cd9180e68f",
+      "check_name": "SendFile",
+      "message": "Model attribute used in file name",
+      "file": "app/controllers/story_image_controller.rb",
+      "line": 9,
+      "link": "https://brakemanscanner.org/docs/warning_types/file_access/",
+      "code": "send_file(StoryImage.new(Story.where(:short_id => params[:short_id]).first!).path, :type => \"image/png\", :disposition => \"inline\")",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "StoryImageController",
+        "method": "show"
+      },
+      "user_input": "StoryImage.new(Story.where(:short_id => params[:short_id]).first!).path",
+      "confidence": "Medium",
+      "cwe_id": [
+        22
+      ],
+      "note": "Story#short_id is safely created internally, and File.basename ensures no relative paths."
+    },
+    {
+      "warning_type": "Redirect",
+      "warning_code": 18,
+      "fingerprint": "b3467f2146b6b91a5424f987286ca596ebe6b7fd67f429118b06b634edb12cae",
+      "check_name": "Redirect",
+      "message": "Possible unprotected redirect",
+      "file": "app/controllers/settings_controller.rb",
+      "line": 202,
+      "link": "https://brakemanscanner.org/docs/warning_types/redirect/",
+      "code": "redirect_to(MastodonApp.find_or_register(params[:mastodon_instance_name]).oauth_auth_url(SecureRandom.hex), :allow_other_host => true)",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "SettingsController",
+        "method": "mastodon_auth"
+      },
+      "user_input": "MastodonApp.find_or_register(params[:mastodon_instance_name]).oauth_auth_url(SecureRandom.hex)",
+      "confidence": "Weak",
+      "cwe_id": [
+        601
+      ],
+      "note": "Normal part of oauth flow"
+    }
+  ],
+  "brakeman_version": "8.1.0"
+}

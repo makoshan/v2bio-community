@@ -1,0 +1,79 @@
+<%# locals: () -%>
+<div class="v2bio-section-page">
+  <nav class="v2bio-page-trail" aria-label="Breadcrumb">
+    <a href="/"><%= v2bio_t("forum.trail_forum") %></a>
+    <span aria-hidden="true">/</span>
+    <span><%= v2bio_t("nav.search") %></span>
+  </nav>
+
+  <h1><%= v2bio_t("search_page.heading") %></h1>
+
+  <%= form_with url: "/search", method: :get, html: { aria: { label: v2bio_t("nav.search") } }, class: "search-form v2bio-box" do |f| %>
+    <div class="boxline">
+      <%= f.text_field "q", {
+        aria: { label: v2bio_t("search_page.heading") },
+        placeholder: v2bio_t("search_page.placeholder"),
+        value: @search.q,
+        size: 40,
+        autocapitalize: :off,
+        autocorrect: :off,
+        type: "search"
+      }.merge(@search.q.present? ? {} : { autofocus: "autofocus" }) %>
+      <input type="submit" value="<%= v2bio_t("search_page.submit") %>">
+    </div>
+
+    <fieldset class="radio-group-container">
+      <legend><%= v2bio_t("search_page.legend_what") %></legend>
+      <div class="radio-group">
+        <label><%= f.radio_button "what", "stories", checked: @search.what == :stories %> <%= v2bio_t("search_page.what_stories") %></label>
+        <label><%= f.radio_button "what", "comments", checked: @search.what == :comments %> <%= v2bio_t("search_page.what_comments") %></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="radio-group-container">
+      <legend><%= v2bio_t("search_page.legend_order") %></legend>
+      <div class="radio-group">
+        <label><%= f.radio_button "order", "newest", checked: @search.order == :newest %> <%= v2bio_t("search_page.order_newest") %></label>
+        <label><%= f.radio_button "order", "relevance", checked: @search.order == :relevance %> <%= v2bio_t("search_page.order_relevance") %></label>
+        <label><%= f.radio_button "order", "score", checked: @search.order == :score %> <%= v2bio_t("search_page.order_score") %></label>
+      </div>
+    </fieldset>
+  <% end %>
+
+  <% if @search.results_count > -1 %>
+    <p class="v2bio-standfirst">
+      <%= v2bio_t("search_page.results_prefix") %><strong><%= @search.results_count %></strong><%= v2bio_t("search_page.results_suffix") %><code><%= @search.q %></code>
+    </p>
+    <% if @search.invalid_because %>
+      <div class="flash-error"><%= @search.invalid_because %></div>
+    <% end %>
+
+    <% if @search.results_count == 0 %>
+      <p class="v2bio-empty">
+        <a class="v2bio-text-action" href="<%= new_story_path %>"><%= v2bio_t("search_page.empty_cta") %></a>
+      </p>
+    <% elsif @search.what == :stories %>
+      <ol class="stories list">
+        <%= render partial: "stories/listdetail", collection: @results, as: :story %>
+      </ol>
+    <% elsif @search.what == :comments %>
+      <ol class="comments comments1">
+        <% @results.each do |res| %>
+          <li>
+            <%= render "comments/comment", comment: res, show_story: true %>
+            <ol class="comments"></ol>
+          </li>
+        <% end %>
+      </ol>
+    <% end %>
+  <% else %>
+    <div class="v2bio-box">
+      <p><strong><%= v2bio_t("search_page.hints_title") %></strong></p>
+      <ul>
+        <li><%= v2bio_t("search_page.hint_quotes") %></li>
+        <li><%= v2bio_t("search_page.hint_tag") %></li>
+        <li><%= v2bio_t("search_page.hint_author") %></li>
+      </ul>
+    </div>
+  <% end %>
+</div>

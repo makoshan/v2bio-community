@@ -1,0 +1,47 @@
+<% cache [@newest_user, @v2_lang] do %>
+<div class="v2bio-section-page">
+  <nav class="v2bio-page-trail" aria-label="Breadcrumb">
+    <a href="/"><%= v2bio_t("forum.trail_forum") %></a>
+    <span aria-hidden="true">/</span>
+    <span><%= v2bio_t("footer.invite_tree") %></span>
+  </nav>
+
+  <h1><%= v2bio_t("tree_page.heading") %> (<%= number_with_delimiter(@user_count) %>)</h1>
+  <p class="v2bio-standfirst"><%= v2bio_t("tree_page.lead") %></p>
+
+  <% if @newest.present? %>
+    <p>
+      <strong><%= v2bio_t("tree_page.newest_label") %></strong>
+      <% @newest.each do |user| %>
+        <%= link_to "@#{user.username}", user_path(user), class: "v2bio-text-action" %><%= " · " if user != @newest.last %>
+      <% end %>
+    </p>
+  <% end %>
+
+  <div class="v2bio-box">
+    <ul class="tree user_tree noparent">
+      <% subtree = @users_by_parent[nil]&.dup %>
+      <% ancestors = [] %>
+
+      <% while subtree %>
+        <% if (user = subtree.pop) %>
+          <li class="<%= user.invited_by_user_id ? "" : "noparent" %>">
+            <%= link_to "@#{user.username}", user_path(user), class: "v2bio-text-action" %>
+            <% if (children = @users_by_parent[user.id]&.dup) %>
+              <% ancestors << subtree %>
+              <% subtree = children %>
+              <ul class="user_tree">
+            <% else %>
+              </li>
+            <% end %>
+        <% else %>
+          <% subtree = ancestors.pop %>
+          <% if subtree %>
+            </ul></li>
+          <% end %>
+        <% end %>
+      <% end %>
+    </ul>
+  </div>
+</div>
+<% end %>

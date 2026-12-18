@@ -1,0 +1,66 @@
+<nav class="v2bio-page-trail" aria-label="Breadcrumb">
+  <a href="/"><%= v2bio_t("forum.trail_forum") %></a>
+  <span aria-hidden="true">/</span>
+  <span><%= v2bio_t("profile.trail_author") %></span>
+</nav>
+
+<article class="v2bio-member-page">
+  <header class="v2bio-entry-header">
+    <h1>@<%= @showing_user.username %></h1>
+    <div class="v2bio-post-signature">
+      <span><%= how_long_ago_label(@showing_user.created_at) %></span>
+      <% if @showing_user.invited_by_user %>
+        <span>
+          ← <%= link_to "@#{@showing_user.invited_by_user.username}", user_path(@showing_user.invited_by_user) %>
+        </span>
+      <% end %>
+      <% @showing_user.hats.each do |hat| %>
+        <% unless hat.doffed_at? %>
+          <%= styled_hat(hat) %>
+        <% end %>
+      <% end %>
+    </div>
+    <% if @showing_user.about.present? %>
+      <div class="v2bio-prose"><%= @showing_user.linkified_about %></div>
+    <% end %>
+  </header>
+
+  <% if @invitation_prompt&.memo.present? %>
+    <div class="v2bio-prompt-banner">
+      <strong><%= v2bio_t("profile.invited_prompt") %></strong>
+      「<%= @invitation_prompt.memo %>」
+      <% if @showing_user.invited_by_user %>
+        — <em><%= link_to "@#{@showing_user.invited_by_user.username}", user_path(@showing_user.invited_by_user) %></em>
+      <% end %>
+    </div>
+  <% end %>
+
+  <section class="v2bio-notebook-section">
+    <h2><%= @showing_user.username %> · <%= v2bio_t("profile.notebook_heading") %></h2>
+    <% if @notebook_stories.present? %>
+      <ol class="stories list">
+        <%= render partial: "stories/listdetail", collection: @notebook_stories, as: :story %>
+      </ol>
+      <%= link_to v2bio_t("profile.all_posts"), newest_by_user_path(@showing_user) %>
+    <% else %>
+      <p class="na"><%= v2bio_t("profile.empty_notebooks") %></p>
+    <% end %>
+  </section>
+
+  <% if @recent_user_comments.present? %>
+    <section class="v2bio-notebook-section">
+      <h2><%= v2bio_t("profile.replies_heading") %></h2>
+      <% @recent_user_comments.each do |c| %>
+        <% next unless c.story %>
+        <a class="v2bio-reply-preview" href="/s/<%= c.story.short_id %>#c_<%= c.short_id %>">
+          <small><%= c.created_at.strftime("%Y-%m-%d") %> · <%= c.story.title %></small>
+          <span><%= truncate(strip_tags(c.markeddown_comment.to_s).squish, length: 120) %></span>
+        </a>
+      <% end %>
+    </section>
+  <% end %>
+
+  <p>
+    <a class="v2bio-inklink" href="<%= users_tree_path %>"><%= v2bio_t("profile.view_invite_tree") %></a>
+  </p>
+</article>

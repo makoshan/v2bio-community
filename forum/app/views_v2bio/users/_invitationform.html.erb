@@ -1,0 +1,24 @@
+<%# locals: (return_home: false) -%>
+<div class="v2bio-prompt-banner">
+  <strong><%= v2bio_t("invite_peer.lead_bold") %></strong>
+  <%= v2bio_t("invite_peer.lead_prefix") %><%= link_to v2bio_t("invite_peer.tree_link"), users_tree_path %><%= v2bio_t("invite_peer.lead_middle") %><strong><%= v2bio_t("invite_peer.lead_strong") %></strong><%= v2bio_t("invite_peer.lead_suffix") %>
+</div>
+
+<%= form_with url: invitations_path, method: :post do |f| %>
+  <% if return_home %>
+    <%= f.hidden_field :return_home, value: 1 %>
+  <% end %>
+
+  <div class="labelled_grid">
+    <%= f.label :email, v2bio_t("invite_peer.label_email") %>
+    <%= f.email_field :email, autocomplete: "off", inputmode: "email", required: true, autocapitalize: :off %>
+
+    <%= f.label :memo, v2bio_t("invite_peer.label_memo") %>
+    <div>
+      <%= f.text_field :memo, placeholder: v2bio_t("invite_peer.placeholder_memo") %>
+      <span class="hint"><%= v2bio_t("invite_peer.hint_memo") %></span>
+    </div>
+  </div>
+
+  <%= f.submit v2bio_t("invite_peer.submit"), class: "v2bio-btn" %>
+<% end %>

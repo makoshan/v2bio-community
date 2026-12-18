@@ -1,0 +1,8 @@
+<%# locals: (comment:, show_tree_lines: true) -%>
+<%# AJAX 返回新增楼层时，顺带返回同一讨论串的实际回复数。 %>
+<% story = comment.story.merged_into_story || comment.story %>
+<% count = story.merged_comments.active.count %>
+<li class="comments_subtree" data-discussion-id="<%= story.short_id %>" data-replies="<%= count %>" data-replies-label="<%= v2bio_replies_label(count) %>">
+  <%= render "comments/comment", comment: comment, show_tree_lines: show_tree_lines %>
+  <ol class="comments"></ol>
+</li>

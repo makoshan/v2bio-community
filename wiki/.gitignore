@@ -1,0 +1,64 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Hakyll
+_cache/
+dist/
+dist-newstyle/
+.stack-work/
+*.hi
+*.o
+hakyll
+
+# Cabal
+cabal.project.local
+cabal.project.local~
+.ghc.environment.*
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+*.log
+
+# Environment
+.env
+.env.local
+
+# Temporary
+tmp/
+temp/
+*.tmp
+
+# OS
+Thumbs.db
+desktop.ini
+
+# Git
+*.orig
+
+# Build artifacts
+*.exe
+
+# Build output
+_site_deploy/
+
+# Claude Code
+.claude/
+_layouts/
+_static/
+build/

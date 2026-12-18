@@ -1,0 +1,49 @@
+<aside class="v2bio-sidecol">
+  <section class="v2bio-rail-section">
+    <h2><%= v2bio_t("sidebar.recent_replies") %></h2>
+    <% if @v2bio_recent_comments.present? %>
+      <% @v2bio_recent_comments.each do |c| %>
+        <% next unless c.story %>
+        <a class="v2bio-reply-preview" href="/s/<%= c.story.short_id %>#c_<%= c.short_id %>">
+          <small>@<%= c.user&.username %> · <%= how_long_ago_label(c.created_at) %></small>
+          <span><%= truncate(strip_tags(c.markeddown_comment.to_s).squish, length: 82) %></span>
+          <em>↳ <%= c.story.title %></em>
+        </a>
+      <% end %>
+    <% else %>
+      <p><%= v2bio_t("sidebar.no_replies") %></p>
+    <% end %>
+  </section>
+
+  <% if @v2bio_projects %>
+    <section class="v2bio-rail-section">
+      <h3><%= link_to v2bio_t("sidebar.projects"), "/t/show" %></h3>
+      <% @v2bio_projects.each do |project| %>
+        <%= link_to Routes.title_path(project), class: "v2bio-reply-preview" do %>
+          <small>@<%= project.user.username %></small>
+          <span><%= project.title %></span>
+        <% end %>
+      <% end %>
+      <%= link_to v2bio_t("sidebar.submit_project"), new_story_path(topic: "show"), class: "v2bio-inklink" %>
+    </section>
+  <% end %>
+
+  <section class="v2bio-rail-section">
+    <h3><%= v2bio_t("sidebar.about_title") %></h3>
+    <p><%= v2bio_t("sidebar.about_body") %></p>
+    <div class="v2bio-inline-actions">
+      <a class="v2bio-btn-outline" href="/about"><%= v2bio_t("sidebar.norms_link") %></a>
+      <a class="v2bio-btn-outline" href="/invitations/request"><%= v2bio_t("sidebar.submit_draft") %></a>
+      <a class="v2bio-btn-outline" href="/users"><%= v2bio_t("sidebar.invite_tree") %></a>
+      <a class="v2bio-btn-outline" href="/gate"><%= v2bio_t("sidebar.gate_cta") %></a>
+    </div>
+  </section>
+
+  <section class="v2bio-rail-section v2bio-resource-links">
+    <h3><%= v2bio_t("sidebar.wiki_title") %></h3>
+    <a href="/biohci/cross-donning/"><%= v2bio_t("sidebar.wiki_cross_donning") %></a>
+    <a href="/sequences/wrist-semg-manual/"><%= v2bio_t("sidebar.wiki_manual") %></a>
+    <a href="/biohci/glossary/"><%= v2bio_t("sidebar.wiki_glossary") %></a>
+    <a href="/weekly/"><%= v2bio_t("sidebar.wiki_weekly") %></a>
+  </section>
+</aside>

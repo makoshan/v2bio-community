@@ -1,0 +1,938 @@
+/* v2bio Wiki / 周刊 / 在线成书 / 工具目录 统一排版覆盖层（对齐 DESIGN.md D1–D5 & design/skin/type.css） */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 400 900;
+  font-stretch: 62% 100%;
+  font-display: swap;
+  src: url('/skin-assets/archivo.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'VT323';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/skin-assets/vt323.woff2') format('woff2');
+}
+
+:root {
+  --paper: #f8f5ec;
+  --wash: #eae9df;
+  --ink: #272821;
+  --muted: #575c51;
+  --line: #cecbbd;
+  --rule: #d1cdc1;
+  --accent: #98412c;
+  --green: #324c42;
+  --sage: #e8ede2;
+  --serif: Georgia, "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+  --display: Georgia, "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+  --sans: "Helvetica Neue", "PingFang SC", "Microsoft Yahei", sans-serif;
+  --body: "Helvetica Neue", "PingFang SC", "Microsoft Yahei", sans-serif;
+  --mono: Menlo, Consolas, "PingFang SC", "Microsoft YaHei", monospace;
+}
+
+/* 同步覆盖 Gwern 上游色板与 --background-color，避免表格斑马纹、行内代码、引用块、公式块与悬浮卡片漏出纯白/冷灰底色 */
+html,
+body.v2bio-wiki-body {
+  --GW-body-background-color: var(--paper);
+  --GW-body-text-color: var(--ink);
+  --background-color: var(--paper);
+  --GW-table-border-color: var(--line);
+  --GW-table-caption-border-color: var(--line);
+  --GW-table-row-horizontal-border-color: var(--line);
+  --GW-table-zebra-stripe-alternate-row-background-color: transparent;
+  --GW-table-column-heading-hover-background-color: var(--wash);
+  --GW-table-sorted-column-heading-background-color: var(--sage);
+  --GW-table-sorted-column-heading-text-color: var(--ink);
+  --GW-table-sorted-column-heading-text-shadow-color: transparent;
+  --GW-table-row-hover-outline-color: var(--line);
+  --GW-code-element-background-color: var(--wash);
+  --GW-code-element-border-color: var(--line);
+  --GW-pre-element-background-color: var(--wash);
+  --GW-pre-element-border-color: var(--line);
+  --GW-pre-element-scrollbar-track-color: var(--wash);
+  --GW-blockquote-background-color-level-one: var(--wash);
+  --GW-blockquote-background-color-level-two: #e3e1d5;
+  --GW-blockquote-background-color-level-three: #dbd8ca;
+  --GW-blockquote-border-color-level-one: var(--line);
+  --GW-blockquote-border-color-level-two: var(--line);
+  --GW-blockquote-border-color-level-three: var(--line);
+  --GW-blockquote-border-color-level-four: var(--line);
+  --GW-math-block-background-color: var(--wash);
+  --GW-math-block-background-color-flash: var(--paper);
+  --GW-TOC-background-color: var(--paper);
+  --GW-TOC-border-color: var(--line);
+  --GW-TOC-link-hover-background-color: var(--wash);
+  --GW-TOC-collapse-button-color: rgba(248, 245, 236, 0.85);
+  --GW-collapse-abstract-blockquote-hover-color: var(--wash);
+  --GW-collapse-disclosure-button-color: var(--wash);
+  --GW-collapse-disclosure-button-hover-color: #e3e1d5;
+  --GW-collapse-in-blockquote-disclosure-button-color: #e3e1d5;
+  --GW-collapse-in-blockquote-disclosure-button-hover-color: #dbd8ca;
+  --GW-admonition-note-background-color: var(--wash);
+  --GW-admonition-tip-background-color: var(--sage);
+  --GW-popups-popup-background-color: var(--paper);
+  --GW-popups-popup-title-bar-background-color: var(--paper);
+  --GW-popups-popup-border-color: var(--line);
+  --GW-popins-popin-background-color: var(--paper);
+  --GW-popins-popin-title-bar-background-color: var(--paper);
+  --GW-popins-popin-border-color: var(--line);
+  --GW-popframes-object-popframe-background-color: var(--paper);
+  --GW-extracts-options-dialog-backdrop-background-color: rgba(248, 245, 236, 0.95);
+  --GW-iframe-background-color: var(--paper);
+}
+
+html {
+  background-color: var(--paper) !important;
+  color: var(--ink) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+body.v2bio-wiki-body {
+  box-sizing: border-box !important;
+  background-color: var(--paper) !important;
+  color: var(--ink) !important;
+  font-family: var(--sans) !important;
+  font-size: 16px;
+  line-height: 1.72;
+  margin: 0 auto !important;
+  max-width: 1240px !important;
+  padding: 0 clamp(16px, 4vw, 48px) 32px !important;
+  display: block !important;
+}
+
+/* 隐藏 Gwern 默认左侧边图标栏、浮动模式切换、右下返回顶部箭头与空反向链接折叠块 */
+nav#navbar,
+#page-toolbar,
+.page-toolbar,
+#floating-header,
+#back-to-top,
+.copy-section-link-button,
+.aux-links-append,
+.section-backlinks-include-wrapper,
+#footer-decoration-container,
+#skip-to-content-link:not(:focus) {
+  display: none !important;
+}
+
+/* 覆盖 Gwern initial.css 中 body.page-index header { display: none } 与全局 header { margin: ... 2rem } */
+body.v2bio-wiki-body header.v2bio-mast {
+  display: flex !important;
+  margin: 0 !important;
+}
+
+body.v2bio-wiki-body header.v2bio-reader-head {
+  display: block !important;
+  margin: 0 0 12px 0 !important;
+}
+
+main#v2bio-wiki-main {
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: block !important;
+}
+
+/* 1. 与 Forum 完全一致的内页紧凑刊头与四栏主导航 */
+header.v2bio-mast {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  min-height: 68px;
+  padding: 10px 0;
+  border-bottom: 2px solid var(--ink);
+}
+
+a.v2bio-brand {
+  font: italic 900 clamp(38px, 4.2vw, 52px)/0.92 Georgia, serif !important;
+  letter-spacing: -0.085em;
+  color: var(--ink) !important;
+  text-decoration: none !important;
+  border: 0 !important;
+  display: inline-flex;
+  align-items: flex-start;
+  flex-shrink: 0;
+}
+
+a.v2bio-brand sup {
+  font: italic 700 20px/0.7 Georgia, serif;
+  letter-spacing: 0;
+  margin-left: 3px;
+  color: var(--accent);
+}
+
+.v2bio-subtitle {
+  padding-left: 22px;
+  border-left: 1px solid var(--line);
+}
+
+.v2bio-subtitle strong {
+  display: block;
+  font: 700 18px/1.35 var(--serif);
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+
+.v2bio-subtitle small {
+  display: block;
+  font: 11px/1.5 var(--mono);
+  color: var(--muted);
+}
+
+.v2bio-tools {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.v2bio-tool-link,
+.v2bio-lang-btn {
+  font: 13px/1.4 var(--sans);
+  color: var(--muted) !important;
+  text-decoration: none !important;
+  background: none;
+  border: 0 !important;
+  padding: 0;
+  cursor: pointer;
+}
+
+.v2bio-tool-link:hover,
+.v2bio-lang-btn:hover {
+  color: var(--accent) !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+
+.v2bio-primary-btn {
+  display: inline-block;
+  background: var(--ink) !important;
+  color: var(--paper) !important;
+  border: 1px solid var(--ink) !important;
+  padding: 8px 15px;
+  font: 600 13px/1.2 var(--sans);
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+
+.v2bio-primary-btn:hover {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: var(--paper) !important;
+}
+
+nav.v2bio-mainnav {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 3vw, 36px);
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+nav.v2bio-mainnav a {
+  padding: 11px 0;
+  color: var(--ink) !important;
+  text-decoration: none !important;
+  border: 0 !important;
+  white-space: nowrap;
+}
+
+nav.v2bio-mainnav a[aria-current="page"] {
+  font-weight: 700;
+  box-shadow: inset 0 -3px var(--accent);
+}
+
+/* 2. 双栏阅读器布局：左侧正文 + 右侧浮动目录（窄屏自动将目录收拢至正文前） */
+article#v2bio-wiki-article.v2bio-wiki-reader {
+  display: grid !important;
+  grid-template-columns: minmax(0, 43rem) minmax(180px, 17rem);
+  justify-content: space-between;
+  gap: 0 6%;
+  margin: 12px 0 44px !important;
+  max-width: 100% !important;
+}
+
+article#v2bio-wiki-article.v2bio-wiki-single {
+  display: block !important;
+  max-width: 48rem !important;
+  margin: 12px auto 44px !important;
+}
+
+.v2bio-reader-head {
+  grid-column: 1;
+  margin-bottom: 12px !important;
+  text-align: left !important;
+}
+
+.v2bio-eyebrow {
+  color: var(--accent);
+  font: 650 12px/1.5 var(--sans);
+  margin-bottom: 6px;
+}
+
+.v2bio-reader-head h1 {
+  font: 700 clamp(28px, 3.4vw, 44px)/1.2 var(--serif) !important;
+  letter-spacing: -0.03em !important;
+  color: var(--ink) !important;
+  margin: 4px 0 10px !important;
+  text-align: left !important;
+  font-variant: normal !important;
+  text-transform: none !important;
+}
+
+.v2bio-translation {
+  margin: -4px 0 10px;
+  color: var(--muted);
+  font: italic 18px/1.45 var(--serif);
+}
+
+.v2bio-wiki-desc {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 6px 0;
+}
+
+.v2bio-lang-note {
+  font: 12px/1.5 var(--mono);
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+#page-metadata.v2bio-meta-strip {
+  grid-column: 1;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 6px 0 !important;
+  margin: 0 0 18px !important;
+  font: 12px/1.6 var(--mono);
+  color: var(--muted);
+  text-align: left !important;
+}
+
+#page-metadata.v2bio-meta-strip .page-metadata-fields {
+  justify-content: flex-start !important;
+  text-align: left !important;
+}
+
+#markdownBody {
+  grid-column: 1;
+  font-family: var(--sans) !important;
+  font-size: 16px !important;
+  line-height: 1.82 !important;
+  color: var(--ink) !important;
+  max-width: 43rem;
+}
+
+#markdownBody h1,
+#markdownBody h2,
+#markdownBody h3,
+#markdownBody .heading {
+  font-family: var(--serif) !important;
+  color: var(--ink) !important;
+  font-variant: normal !important;
+  font-variant-caps: normal !important;
+  text-transform: none !important;
+  text-align: left !important;
+  letter-spacing: -0.02em !important;
+}
+
+#markdownBody h1,
+#markdownBody section.level1 > .heading {
+  font-size: clamp(22px, 2.2vw, 29px) !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+  border-top: 1px solid var(--line) !important;
+  border-bottom: 0 !important;
+  padding: 0.7em 0 0 0 !important;
+  margin: 1.4em 0 0.5em 0 !important;
+}
+
+#markdownBody section.level2 > .heading {
+  font-size: clamp(19px, 1.8vw, 23px) !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 1.25em 0 0.45em 0 !important;
+}
+
+#markdownBody .heading a,
+#markdownBody .heading a:link,
+#markdownBody .heading a:visited {
+  color: var(--ink) !important;
+  text-decoration: none !important;
+  background: none !important;
+}
+
+#markdownBody .heading a:hover {
+  color: var(--accent) !important;
+}
+
+#markdownBody a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+  text-shadow: none !important;
+  background-image: none !important;
+}
+
+#markdownBody a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+/* 屏蔽上游 Gwern 链接图标（含 gwern 哥特体 G 标）、前置竖钩与英文年份下标（ya） */
+#markdownBody .link-icon-hook,
+#markdownBody .indicator-hook,
+#markdownBody .indicator-hook::before,
+span.date-range sub {
+  display: none !important;
+}
+
+#markdownBody a.has-indicator-hook {
+  margin-left: 0 !important;
+}
+
+#markdownBody a.has-icon {
+  margin-right: 0 !important;
+}
+
+span.date-range .subsup {
+  margin: 0 !important;
+}
+
+span.date-range .subsup sup {
+  top: -0.15em !important;
+}
+
+/* 隐藏原本混在正文中部的默认 #TOC，统一由右侧 .v2bio-chapter-nav 承载 */
+.v2bio-chapter-nav {
+  grid-column: 2;
+  grid-row: 1 / span 4;
+  align-self: start;
+  position: sticky;
+  top: 16px;
+  border-top: 2px solid var(--ink);
+  padding-top: 10px;
+  font-size: 14px;
+}
+
+.v2bio-chapter-nav summary {
+  font: 700 18px/1.4 var(--serif);
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+
+.v2bio-chapter-nav #TOC {
+  float: none !important;
+  width: 100% !important;
+  max-width: none !important;
+  border: 0 !important;
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  max-height: 68vh;
+  overflow: auto;
+}
+
+.v2bio-chapter-nav #TOC ul {
+  list-style: none;
+  padding-left: 0.9em;
+  margin: 4px 0;
+}
+
+.v2bio-chapter-nav #TOC > ul {
+  padding-left: 0;
+}
+
+.v2bio-chapter-nav #TOC li {
+  margin: 6px 0;
+  line-height: 1.45;
+}
+
+.v2bio-chapter-nav #TOC a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.v2bio-chapter-nav #TOC a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+/* 表格与冰山摘要、动态聚合框 */
+.v2bio-table-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+  margin: 14px 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 解除 Gwern 默认的长表格内嵌竖向滚动裁切、白色粘性表头与 overscroll-behavior: none（否则悬停表格会锁死整页滚动） */
+#markdownBody .table-wrapper {
+  border: 0 !important;
+  margin: 0 !important;
+}
+
+#markdownBody .table-scroll-wrapper {
+  max-height: none !important;
+  overflow-y: visible !important;
+  overflow-x: auto !important;
+  overscroll-behavior: auto !important;
+}
+
+#markdownBody table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 620px;
+  font-size: 14px;
+  line-height: 1.6;
+  background-color: transparent !important;
+  border-bottom: 1.5px solid var(--ink);
+}
+
+#markdownBody table col {
+  width: auto !important;
+}
+
+#markdownBody table thead {
+  position: static !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* 屏蔽 Gwern 默认奇数行灰白斑马纹与列间白竖线，统一为纸本三线表 */
+#markdownBody table tbody tr,
+#markdownBody table tbody tr:nth-child(odd),
+#markdownBody table tbody tr:nth-child(even) {
+  background-color: transparent !important;
+}
+
+#markdownBody table tbody tr:hover {
+  outline: 0 !important;
+  background-color: rgba(234, 233, 223, 0.55) !important;
+}
+
+#markdownBody th,
+#markdownBody td,
+#markdownBody table tr:nth-child(odd) td {
+  text-align: left;
+  padding: 9px 10px 9px 0;
+  border-left: 0 !important;
+  border-right: 0 !important;
+  border-bottom: 1px solid var(--line);
+  background-color: transparent !important;
+  vertical-align: top;
+}
+
+#markdownBody :is(th, td):last-child {
+  padding-right: 0;
+}
+
+#markdownBody th {
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  font-weight: 650;
+}
+
+#markdownBody code {
+  background-color: var(--wash) !important;
+  border-color: var(--line) !important;
+}
+
+#markdownBody pre {
+  background-color: var(--wash) !important;
+  border-color: var(--line) !important;
+}
+
+#markdownBody pre code {
+  background-color: transparent !important;
+  border: 0 !important;
+}
+
+#markdownBody .abstract,
+#markdownBody .admonition {
+  background: var(--sage) !important;
+  border: 1px solid var(--line) !important;
+  border-left: 3px solid var(--accent) !important;
+  padding: 12px 16px !important;
+  margin: 16px 0 !important;
+}
+
+#markdownBody .abstract blockquote {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* 知识库首页与工具目录折叠原索引面板（始终铺满全站 1144px 内容网格，不随 rem 漂移） */
+#v2bio-collection-mount {
+  max-width: 100%;
+  margin: 6px 0 20px;
+}
+
+/* 知识库首页设计稿：绿底封面含前臂插图 + 右侧垂直居中两卷手册 + 下方双栏查词条 + 底部快捷入口 */
+#v2bio-collection-mount .library-spread {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.78fr) minmax(0, 1.62fr);
+  gap: clamp(28px, 5vw, 76px);
+  padding: 26px 0 28px;
+  border-block: 1px solid var(--line);
+  align-items: center;
+}
+
+#v2bio-collection-mount a.field-jacket {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 14px;
+  padding: clamp(20px, 2.3vw, 28px);
+  background: var(--green);
+  color: #f4ead6 !important;
+  text-decoration: none !important;
+  box-shadow: inset 7px 0 0 rgb(0 0 0 / 0.14);
+  border: 0 !important;
+}
+
+#v2bio-collection-mount a.field-jacket span[lang] {
+  display: block;
+  font: 500 clamp(28px, 2.7vw, 38px)/1.06 Georgia, serif;
+  letter-spacing: -0.035em;
+  color: #f4ead6;
+}
+
+#v2bio-collection-mount a.field-jacket span[lang] i {
+  font-style: italic;
+  font-weight: 400;
+}
+
+#v2bio-collection-mount .field-jacket-plate {
+  border: 1px solid rgb(244 234 214 / 0.32);
+  padding: 10px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+#v2bio-collection-mount .field-jacket-plate :is(figure, .figure-outer-wrapper, .image-wrapper) {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+#v2bio-collection-mount .field-jacket-plate :is(.image-wrapper, img)::before,
+#v2bio-collection-mount .field-jacket-plate :is(.image-wrapper, img)::after {
+  content: none !important;
+  display: none !important;
+}
+
+#v2bio-collection-mount a.field-jacket img {
+  position: static !important;
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: clamp(120px, 12.5vw, 168px) !important;
+  object-fit: contain !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+  mix-blend-mode: normal !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+#v2bio-collection-mount a.field-jacket small {
+  display: block;
+  border-top: 1px solid rgb(244 234 214 / 0.65);
+  padding-top: 8px;
+  font: 12px/1.5 var(--mono);
+  color: #f4ead6;
+}
+
+#v2bio-collection-mount .field-contents {
+  max-width: 640px;
+}
+
+#v2bio-collection-mount .field-contents h2 {
+  margin: 0 0 10px;
+  font: 700 clamp(24px, 2.5vw, 32px)/1.28 var(--serif);
+  color: var(--ink);
+}
+
+#v2bio-collection-mount .field-contents h2 a {
+  color: inherit !important;
+  text-decoration: none !important;
+}
+
+#v2bio-collection-mount .field-contents h2 a:hover {
+  color: var(--accent) !important;
+}
+
+#v2bio-collection-mount .field-contents > p {
+  margin: 0 0 20px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+#v2bio-collection-mount .field-contents a.volume {
+  display: flex;
+  gap: 1.4em;
+  align-items: baseline;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none !important;
+  color: var(--ink) !important;
+  font-size: 15px;
+}
+
+#v2bio-collection-mount .field-contents a.volume:hover {
+  color: var(--accent) !important;
+}
+
+#v2bio-collection-mount .field-contents a.volume small {
+  min-width: 4em;
+  flex-shrink: 0;
+  font: 12px/1.5 var(--mono);
+  color: var(--muted);
+}
+
+#v2bio-collection-mount .library-index {
+  margin: 28px 0 18px;
+}
+
+#v2bio-collection-mount .library-index h2 {
+  margin: 0 0 8px;
+  font: 700 24px/1.3 var(--serif);
+  color: var(--ink);
+}
+
+#v2bio-collection-mount .term-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 6%;
+}
+
+#v2bio-collection-mount .term-item {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+#v2bio-collection-mount .term-item a {
+  display: inline-block;
+  font: 600 15px/1.45 var(--sans);
+  color: var(--ink) !important;
+  text-decoration: none !important;
+}
+
+#v2bio-collection-mount .term-item a:hover {
+  color: var(--accent) !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+
+#v2bio-collection-mount .term-item p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+#v2bio-collection-mount .library-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin: 18px 0 8px;
+  font-size: 14px;
+}
+
+#v2bio-collection-mount .library-links a {
+  color: var(--ink) !important;
+  text-decoration: none !important;
+}
+
+#v2bio-collection-mount .library-links a:hover {
+  color: var(--accent) !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 680px) {
+  #v2bio-collection-mount .library-spread,
+  #v2bio-collection-mount .term-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #v2bio-collection-mount .library-spread {
+    gap: 20px;
+  }
+  #v2bio-collection-mount a.field-jacket {
+    grid-template: auto auto / 1fr 1fr;
+    align-items: center;
+    padding: 16px 18px;
+  }
+  #v2bio-collection-mount a.field-jacket span[lang] {
+    font-size: 25px;
+  }
+  #v2bio-collection-mount .field-jacket-plate {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    padding: 6px;
+  }
+  #v2bio-collection-mount a.field-jacket img {
+    height: 88px !important;
+  }
+  #v2bio-collection-mount a.field-jacket small {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: 10px;
+  }
+}
+
+.manual-contents ol {
+  list-style: decimal !important;
+  padding-left: 1.4em !important;
+}
+
+.manual-contents ol > li {
+  display: list-item !important;
+  position: static !important;
+  padding-left: 0.25em !important;
+}
+
+.manual-contents ol > li::before {
+  content: none !important;
+  display: none !important;
+}
+
+details.v2bio-original-index {
+  max-width: 100%;
+  margin: 18px 0 36px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+
+details.v2bio-original-index > summary {
+  cursor: pointer;
+  color: var(--muted);
+  font: 600 14px/1.6 var(--sans);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+footer.v2bio-footer {
+  margin-top: 40px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+footer.v2bio-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+footer.v2bio-footer nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+footer.v2bio-footer nav a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+@media (max-width: 780px) {
+  header.v2bio-mast {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  a.v2bio-brand {
+    font-size: 38px !important;
+  }
+  .v2bio-subtitle {
+    padding-left: 12px;
+  }
+  .v2bio-subtitle strong {
+    font-size: 15px;
+  }
+  .v2bio-subtitle small {
+    display: none;
+  }
+}
+
+/* 平板给正文留出完整栏宽；目录仍可展开和按章跳转。 */
+@media (max-width: 960px) {
+  article#v2bio-wiki-article.v2bio-wiki-reader {
+    display: block !important;
+  }
+  .v2bio-chapter-nav {
+    position: static;
+    margin: 12px 0 18px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 8px 0;
+  }
+}
+
+@media (max-width: 440px) {
+  .v2bio-tools {
+    gap: 10px;
+  }
+  .v2bio-primary-btn {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  nav.v2bio-mainnav {
+    gap: 16px;
+    font-size: 13px;
+  }
+}
+
+html:lang(zh) {
+  --sans: "PingFang SC", "Microsoft YaHei", sans-serif;
+  --body: var(--sans);
+}
+
+.v2bio-chapter-nav #TOC > ul {
+  column-count: 1;
+}
+
+@media (pointer: coarse) {
+  .v2bio-mast .v2bio-tools :is(a, button), nav.v2bio-mainnav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .catalog-controls :is(input, select) {
+    font-size: 16px;
+    min-height: 44px;
+  }
+}

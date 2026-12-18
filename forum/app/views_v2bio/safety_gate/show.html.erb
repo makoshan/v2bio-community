@@ -1,0 +1,60 @@
+<div class="v2bio-box v2bio-box-narrow">
+  <h3><%= v2bio_t("gate.heading") %></h3>
+  <p><%= v2bio_t("gate.note") %></p>
+
+  <div class="v2bio-prompt-banner">
+    <strong><%= v2bio_t("gate.question") %></strong>
+  </div>
+
+  <form id="v2bio-gate-form" class="v2bio-gate-form" data-lang="<%= v2bio_en? ? 'en' : 'zh' %>">
+    <label class="v2bio-gate-option">
+      <input type="radio" name="option_id" value="ldo_ok">
+      <%= v2bio_t("gate.opt_ldo") %>
+    </label>
+
+    <label class="v2bio-gate-option">
+      <input type="radio" name="option_id" value="isolated_only">
+      <%= v2bio_t("gate.opt_isolated") %>
+    </label>
+
+    <label class="v2bio-gate-option">
+      <input type="radio" name="option_id" value="short_rld">
+      <%= v2bio_t("gate.opt_rld") %>
+    </label>
+
+    <div>
+      <button type="submit" class="v2bio-btn"><%= v2bio_t("gate.submit") %></button>
+    </div>
+  </form>
+
+  <div id="v2bio-gate-output"></div>
+</div>
+
+<script nonce="<%= content_security_policy_nonce %>">
+  (function() {
+    var form = document.getElementById("v2bio-gate-form");
+    var out = document.getElementById("v2bio-gate-output");
+    if (!form) return;
+    var useEn = form.getAttribute("data-lang") === "en";
+    form.addEventListener("submit", function(ev) {
+      ev.preventDefault();
+      var checked = form.querySelector("input[name='option_id']:checked");
+      var val = checked ? checked.value : "";
+      fetch("/gate/verify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({ option_id: val })
+      }).then(function(r) {
+        return r.json().then(function(d) { return { ok: r.ok, data: d }; });
+      }).then(function(res) {
+        if (res.ok && res.data.passed) {
+          out.className = "v2bio-gate-result-pass";
+          out.textContent = "✓ [" + res.data.gate_verified + "] " + res.data.join_instructions;
+        } else {
+          out.className = "v2bio-gate-result-fail";
+          out.textContent = "✗ " + (useEn ? res.data.reason_en : res.data.reason_zh);
+        }
+      });
+    });
+  })();
+</script>

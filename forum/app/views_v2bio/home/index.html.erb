@@ -1,0 +1,57 @@
+<%# locals: () -%>
+<% cur_path = request.path %>
+<% is_unanswered = params[:order] == "unanswered" %>
+<% is_curated = cur_path == "/t/curated" %>
+<% is_active_mode = !is_unanswered && !is_curated %>
+
+<div class="v2bio-heading">
+  <h1><%= v2bio_t("forum.heading") %> <i>Forum</i></h1>
+  <div class="v2bio-modes">
+    <a href="/" <%= raw('aria-current="page"') if is_active_mode %>><%= v2bio_t("modes.active") %></a>
+    <a href="/?order=unanswered" <%= raw('aria-current="page"') if is_unanswered %>><%= v2bio_t("modes.unanswered") %></a>
+    <a href="/t/curated" <%= raw('aria-current="page"') if is_curated %>><%= v2bio_t("modes.curated") %></a>
+  </div>
+</div>
+
+<div class="v2bio-nodebar-tabs">
+  <a href="/" class="<%= (cur_path == '/' && !is_unanswered) ? 'active' : '' %>"><%= v2bio_t("nodes.all") %></a>
+  <a href="/t/semg" class="<%= cur_path == '/t/semg' ? 'active' : '' %>"><%= v2bio_t("nodes.semg") %></a>
+  <a href="/t/eog" class="<%= cur_path == '/t/eog' ? 'active' : '' %>"><%= v2bio_t("nodes.eog") %></a>
+  <a href="/t/eeg" class="<%= cur_path == '/t/eeg' ? 'active' : '' %>"><%= v2bio_t("nodes.eeg") %></a>
+  <a href="/t/hci" class="<%= cur_path == '/t/hci' ? 'active' : '' %>"><%= v2bio_t("nodes.hci") %></a>
+  <a href="/t/notebook" class="<%= cur_path == '/t/notebook' ? 'active' : '' %>"><%= v2bio_t("nodes.notebooks") %></a>
+  <a href="/t/cross-donning" class="<%= cur_path == '/t/cross-donning' ? 'active' : '' %>"><%= v2bio_t("nodes.cross_donning") %></a>
+  <a href="/t/pcb" class="<%= cur_path == '/t/pcb' ? 'active' : '' %>"><%= v2bio_t("nodes.pcb") %></a>
+  <a href="/t/model" class="<%= cur_path == '/t/model' ? 'active' : '' %>"><%= v2bio_t("nodes.model") %></a>
+</div>
+
+<%= render @above if @above %>
+
+<% if @stories.present? %>
+  <ol class="stories list <%= action_name == 'hidden' ? 'show_hidden' : '' %>">
+    <%= render partial: "stories/listdetail", collection: @stories, as: :story %>
+  </ol>
+<% else %>
+  <div class="v2bio-empty-state">
+    <p><%= v2bio_t("forum.empty_filtered") %></p>
+    <p>
+      <a class="v2bio-inklink" href="/"><%= v2bio_t("forum.clear_filter") %></a>
+      ·
+      <a class="v2bio-inklink" href="<%= new_story_path %>"><%= v2bio_t("nav.new_post") %></a>
+    </p>
+  </div>
+<% end %>
+
+<%= render @below if @below %>
+
+<nav class="morelink">
+  <% if @page && @page > 1 %>
+    <%= link_to raw("Page #{@page - 1}"), @root_path ? "/page/#{@page - 1}" : { controller: controller_name, action: action_name, page: @page - 1 }.merge(@next_page_params || {}), rel: "prev" %>
+  <% end %>
+  <% if @show_more %>
+    <% if @page && @page > 1 %>
+      <%= divider_tag %>
+    <% end %>
+    <%= link_to raw("Page #{@page + 1}"), @root_path ? "/page/#{@page + 1}" : { controller: controller_name, action: action_name, page: @page + 1 }.merge(@next_page_params || {}), rel: "next" %>
+  <% end %>
+</nav>

@@ -1,0 +1,26 @@
+services:
+  gateway:
+    image: node:20-slim@sha256:2cf067cfed83d5ea958367df9f966191a942351a2df77d6f0193e162b5febfc0
+    command: ["node", "/app/gateway.mjs"]
+    # 网关仅监听宿主回环，并用同一个回环连接 Rails。
+    network_mode: host
+    user: "${V2BIO_UID:?set the deployment uid}:${V2BIO_GID:?set the deployment gid}"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    init: true
+    restart: unless-stopped
+    environment:
+      V2BIO_PORT: "13422"
+      V2BIO_FORUM_PORT: "13421"
+    volumes:
+      - type: bind
+        source: ../../gateway.mjs
+        target: /app/gateway.mjs
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ../../wiki/_site
+        target: /app/wiki/_site
+        read_only: true
+        bind: {create_host_path: false}

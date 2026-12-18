@@ -1,0 +1,60 @@
+/* 此资源仅在帖子详情页加载。页边距与全站刊头保持一致，避免切入详情页时顶栏跳动。 */
+html:has(main .v2bio-entry) { width: auto; max-width: none; padding-inline: 0; }
+body:has(main .v2bio-entry) { width: 100%; padding-inline: clamp(16px, 4vw, 48px); }
+main#inside:has(> .v2bio-entry) {
+  width: 100%; max-width: 684px; margin: clamp(26px, 3.5vw, 50px) auto 64px;
+  padding: 0; float: none;
+}
+.v2bio-entry { min-width: 0; color: var(--v2bio-fg); }
+.v2bio-entry .v2bio-entry-header { margin: 0 0 1.5rem; padding-bottom: 1rem; }
+.v2bio-entry .v2bio-entry-header h1,
+.v2bio-maincol > .stories .details h2.link {
+  font: 700 clamp(30px, 3.3vw, 46px)/1.24 var(--v2bio-serif);
+  letter-spacing: -.025em; margin: 0 0 .35em; text-wrap: pretty;
+}
+.v2bio-entry .v2bio-entry-header h1 a,
+.v2bio-maincol > .stories .details h2.link a { color: inherit; text-decoration: none; }
+.v2bio-entry .v2bio-post-signature {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .25em .9em;
+  color: var(--v2bio-muted); font: 13px/1.65 var(--v2bio-sans, system-ui, sans-serif);
+}
+.v2bio-entry .v2bio-post-signature .u-author,
+.v2bio-entry .v2bio-post-signature a.tag { color: var(--v2bio-accent) !important; }
+.v2bio-entry .v2bio-post-signature .u-author { font-weight: 650; }
+.v2bio-entry .v2bio-post-signature ul.tags,
+.v2bio-maincol > .stories ul.tags {
+  display: inline-flex; flex-wrap: wrap; gap: .55em; padding: 0; margin: 0; list-style: none;
+}
+.v2bio-entry .v2bio-post-signature a.tag,
+.v2bio-maincol > .stories ul.tags a.tag {
+  color: var(--v2bio-accent) !important;
+  display: inline-block; padding: 0 !important; margin: 0; border: 0 !important; background: transparent !important;
+  font: 500 13px/1.65 var(--v2bio-sans, system-ui, sans-serif); text-decoration: none;
+}
+.v2bio-entry .v2bio-post-signature a:is(:hover,:focus-visible) { text-decoration: underline; }
+.v2bio-entry .v2bio-prose, #inside .story_content .story_text {
+  width: 100%; max-width: 100%; margin: 0;
+  font: clamp(17px, 1.32vw, 19px)/1.85 var(--v2bio-sans, system-ui, sans-serif); overflow-wrap: anywhere;
+}
+#inside .story_content .story_text p { margin: 0 0 1em; font: inherit; }
+#inside .story_content .story_text :is(h2,h3) { margin: 1.65em 0 .55em; font-family: var(--v2bio-serif); line-height: 1.4; }
+#inside .story_content .story_text :is(pre,table) { max-width: 100%; overflow-x: auto; }
+#inside .story_content .story_text a, .v2bio-entry .v2bio-reply-login { color: var(--v2bio-accent); text-underline-offset: .18em; }
+.v2bio-entry #discussion { margin-top: 2.25rem; scroll-margin-top: 1rem; }
+.v2bio-entry .v2bio-reply-login { font: 15px/1.65 var(--v2bio-sans, system-ui, sans-serif); text-decoration: underline; }
+.v2bio-entry :focus-visible { outline: 2px solid var(--v2bio-accent); outline-offset: 2px; }
+
+/* 原生 Lobsters 详情模板也使用同一阅读宽度；附栏内容排在讨论之后。 */
+#inside.v2bio-grid:has(> .v2bio-maincol > .story_content) {
+  display: block; width: 100%; max-width: 684px; margin-inline: auto;
+}
+
+/* 文末评论已经位于文章的阅读栏内。 */
+html:has(.v2bio-comment-frame), body:has(.v2bio-comment-frame) {
+  min-height: 0; margin: 0; padding: 0; border: 0; background: var(--v2bio-paper-bg);
+}
+main#inside.v2bio-comment-frame { display: flow-root; width: 100%; max-width: none; margin: 0; padding: 0; }
+.v2bio-comment-frame .v2bio-entry #discussion { margin: 0; }
+body:has(main#inside.v2bio-comment-frame) { padding-inline: 0; }
+/* 原生树的负缩进会把首层回复推出阅读栏，子回复继续使用树状缩进。 */
+#discussion > ol.comments1 { margin-inline: 0; padding-inline: 0; }

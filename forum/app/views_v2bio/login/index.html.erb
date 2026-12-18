@@ -1,0 +1,63 @@
+<div class="v2bio-section-page">
+  <nav class="v2bio-page-trail" aria-label="Breadcrumb">
+    <a href="/"><%= v2bio_t("forum.trail_forum") %></a>
+    <span aria-hidden="true">/</span>
+    <span><%= v2bio_t("nav.login") %></span>
+  </nav>
+
+  <h1><%= v2bio_t("login_page.heading") %></h1>
+
+  <div class="v2bio-box v2bio-box-narrow">
+    <% if Rails.application.read_only? %>
+      <p><%= v2bio_t("login_page.readonly_notice") %></p>
+    <% else %>
+      <%= form_with url: login_path do |form| %>
+        <div class="labelled_grid">
+          <%= form.label :email, v2bio_t("login_page.label_account") %>
+          <%= form.text_field :email, size: 40, inputmode: :email, autofocus: :autofocus, autocapitalize: :off, autocorrect: :off %>
+
+          <%= form.label :password, v2bio_t("login_page.label_pw") %>
+          <%= form.password_field :password, size: 30 %>
+        </div>
+
+        <%= form.submit v2bio_t("login_page.submit") %>
+
+        <p>
+          <%= v2bio_t("login_page.forgot_prefix") %>
+          <%= link_to v2bio_t("login_page.forgot_link"), forgot_password_path, class: "v2bio-text-action" %>
+        </p>
+
+        <% if @referer.present? %>
+          <%= form.hidden_field :referer, value: @referer %>
+        <% end %>
+      <% end %>
+
+      <div class="v2bio-invite-redeem">
+        <h2><%= v2bio_t("login_page.invite_redeem_heading") %></h2>
+        <%= form_with url: login_invite_path, method: :post do |invite_form| %>
+          <div class="labelled_grid">
+            <%= invite_form.label :invitation_code, v2bio_t("login_page.invite_redeem_label") %>
+            <%= invite_form.text_field :invitation_code, size: 30, autocapitalize: :off, autocorrect: :off, placeholder: v2bio_t("login_page.invite_redeem_placeholder") %>
+          </div>
+          <%= invite_form.submit v2bio_t("login_page.invite_redeem_submit") %>
+        <% end %>
+      </div>
+
+      <div class="v2bio-prompt-banner">
+        <strong><%= v2bio_t("login_page.invite_notice_title") %></strong>
+        <p><%= v2bio_t("login_page.invite_notice_lead") %></p>
+        <ol class="v2bio-side-list">
+          <li>
+            <%= v2bio_t("login_page.invite_way_peer_prefix") %><%= link_to v2bio_t("login_page.invite_tree_link"), users_tree_path, class: "v2bio-text-action" %><%= v2bio_t("login_page.invite_way_peer_suffix") %>
+          </li>
+          <li>
+            <%= v2bio_t("login_page.invite_way_open_prefix") %><a class="v2bio-text-action" href="/invitations/request"><%= v2bio_t("login_page.request_invite_link") %></a><%= v2bio_t("login_page.invite_way_open_suffix") %>
+          </li>
+        </ol>
+        <p>
+          <%= v2bio_t("login_page.invite_gate_prefix") %><a class="v2bio-text-action" href="/gate"><%= v2bio_t("login_page.invite_gate_link") %></a><%= v2bio_t("login_page.invite_gate_suffix") %>
+        </p>
+      </div>
+    <% end %>
+  </div>
+</div>

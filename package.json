@@ -1,0 +1,7 @@
+{
+  "name": "v2bio",
+  "private": true,
+  "scripts": {
+    "test": "bash scripts/check-all.sh"
+  }
+}

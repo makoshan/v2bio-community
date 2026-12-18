@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="<%= v2bio_en? ? 'en' : 'zh-CN' %>">
+<head>
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64" href="/brand/v2bio-mark.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/brand/v2bio-mark.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/brand/v2bio-touch.png">
+  <link rel="search" type="application/opensearchdescription+xml" href="/opensearch.xml" title="v2bio">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="always">
+  <meta name="story-flags" content="<%= Vote::STORY_REASONS.to_json %>">
+  <meta name="comment-flags" content="<%= Vote::COMMENT_REASONS.to_json %>">
+
+  <% (@meta_tags || []).each do |tag| %>
+    <meta property="<%= tag[:property] %>" content="<%= tag[:content] %>">
+  <% end %>
+  <% if controller_name == "stories" && action_name.in?(%w[show article_discussion]) %>
+    <%= tag :link, href: Routes.title_url(@story), rev: :canonical, rel: "self alternate shorter shorturl shortlink" %>
+  <% end %>
+  <title><%= @title.present? ? "#{@title} · " : "" %><%= Rails.application.name %> · <%= v2bio_t("mast.subtitle") %></title>
+
+  <%= stylesheet_link_tag "application" %>
+  <%= stylesheet_link_tag (@user&.prefers_color_scheme || "light") + "-" + (@user&.prefers_contrast || "normal") %>
+  <%= stylesheet_link_tag "tom-select", "data-turbo-track": "reload" %>
+  <%= stylesheet_link_tag "TomSelect_remove_button", "data-turbo-track": "reload" %>
+  <%= stylesheet_link_tag "v2bio_magazine" %>
+  <% if controller_name == "stories" && action_name.in?(%w[show article_discussion]) %>
+    <%= stylesheet_link_tag "v2bio_reading" %>
+    <%= javascript_include_tag "/v2bio-reading.js", defer: true, data: { login_label: v2bio_t("nav.login"), login_path: login_path } %>
+  <% end %>
+  <script src="/v2bio-hover.js" defer></script>
+
+  <% if @user %>
+    <%= javascript_importmap_tags "user" %>
+  <% end %>
+
+  <%= csrf_meta_tags %>
+  <% if @rss_link %>
+    <link rel="alternate" type="application/rss+xml" title="<%= @rss_link[:title] %>" href="<%= @rss_link[:href] %>">
+  <% end %>
+  <% if @comments_rss_link %>
+    <link rel="alternate" type="application/rss+xml" title="<%= @comments_rss_link[:title] %>" href="<%= @comments_rss_link[:href] %>">
+  <% end %>
+  <% if @v2bio_embedded %>
+    <base target="_top">
+    <script defer src="/press/comment-frame.js"></script>
+  <% end %>
+</head>
+<body class="<%= @v2bio_feed_layout ? 'v2bio-feed-body' : 'v2bio-inside-entry' %>" data-username="<%= @user.try(:username) %>">
+  <% if @v2bio_embedded && !@story.is_gone? && @story.can_be_seen_by_user?(@user) %>
+    <main id="inside" class="v2bio-comment-frame"><article class="v2bio-entry"><%= yield %></article></main>
+  <% elsif @v2bio_embedded %>
+    <%= yield %>
+  <% else %>
+  <header class="v2bio-mast">
+    <a id="logo" class="v2bio-brand" href="/"><%= Rails.application.name %><sup>∿</sup></a>
+    <div class="v2bio-subtitle">
+      <strong><%= v2bio_t("mast.subtitle") %></strong>
+      <small>Bioelectric × Human Interface</small>
+    </div>
+
+    <div class="v2bio-tools">
+      <%= link_to_different_page v2bio_t("nav.search"), search_path, class: "v2bio-tool-link" %>
+      <a class="v2bio-tool-link" href="<%= v2bio_en? ? '?lang=zh' : '?lang=en' %>"><%= v2bio_t("nav.lang_toggle") %></a>
+      <% if @user %>
+        <%= link_to_different_page raw("#{@user.username}&nbsp;<span class='karma'>(#{@user.karma})</span>"), settings_path, class: "v2bio-tool-link" %>
+      <% else %>
+        <%= link_to v2bio_t("nav.login"), login_path, class: "v2bio-tool-link" %>
+      <% end %>
+      <a class="v2bio-primary-btn" href="<%= new_story_path %>"><%= v2bio_t("nav.new_post") %></a>
+    </div>
+  </header>
+
+  <nav class="v2bio-mainnav" aria-label="Primary">
+    <a href="/" aria-current="page"><%= v2bio_t("nav.discussions") %></a>
+    <a href="/wiki/"><%= v2bio_t("nav.wiki") %></a>
+    <a href="/weekly/"><%= v2bio_t("nav.weekly") %></a>
+    <a href="/biohci/catalog/"><%= v2bio_t("nav.catalog") %></a>
+  </nav>
+
+  <% if @v2bio_show_lead %>
+    <% lead_replies = @v2bio_lead_story&.comments_count || 0 %>
+    <section class="v2bio-feature">
+      <div>
+        <p class="v2bio-eyebrow v2bio-eyebrow-line"><%= v2bio_t("lead.eyebrow") %></p>
+        <h2 class="v2bio-feature-title">
+          <a href="/weekly/saponas-2008/"><%= raw(ERB::Util.html_escape(v2bio_t("lead.title")).sub("，", "，<br>")) %></a>
+        </h2>
+        <p class="v2bio-feature-byline">
+          <a href="/~mako">@mako</a> · <a href="/weekly/saponas-2008/#discussion"><%= v2bio_replies_label(lead_replies, lead: true) %></a>
+        </p>
+        <p class="v2bio-feature-summary"><%= v2bio_t("lead.summary") %></p>
+        <a class="v2bio-read-btn" href="/weekly/saponas-2008/"><%= v2bio_t("lead.cta") %></a>
+      </div>
+      <figure class="v2bio-cover-figure">
+        <a class="v2bio-plate" href="/weekly/saponas-2008/" aria-label="<%= v2bio_t('lead.fig_caption') %>">
+          <img src="/skin-assets/forearm.webp" alt="<%= v2bio_t('lead.fig_caption') %>">
+          <span>Fig. 418</span>
+          <b>Extensor digitorum</b>
+        </a>
+        <figcaption>
+          <span><%= v2bio_t("lead.fig_caption") %></span>
+          <a href="https://commons.wikimedia.org/wiki/File:Gray418.png">Gray, 1918</a>
+        </figcaption>
+      </figure>
+    </section>
+  <% end %>
+
+  <% if content_for? :subnav %>
+    <nav id="subnav" aria-label="Subnavigation">
+      <ul><%= yield :subnav %></ul>
+    </nav>
+  <% end %>
+
+  <% if @v2bio_feed_layout %>
+    <div id="inside" class="v2bio-layout">
+      <main class="v2bio-maincol">
+        <% if @title.present? && @title_h1 %>
+          <h1 class="<%= @title_class %>"><%= @title %></h1>
+        <% end %>
+        <% [ :error, :success, :notice ].each do |f| %>
+          <% if flash[f].present? %>
+            <div class="flash-<%= f %>"><%= flash[f] %></div>
+          <% end %>
+        <% end %>
+        <%= yield %>
+      </main>
+      <%= render "layouts/v2bio_sidebar" %>
+    </div>
+  <% else %>
+    <main id="inside" class="v2bio-single-col">
+      <% custom_h1_page = (controller_name == "about" && action_name == "about") || (controller_name == "users" && action_name.in?(%w[show tree])) || (controller_name == "invitations" && action_name == "build") || (controller_name == "login" && action_name == "index") || (controller_name == "search" && action_name == "index") %>
+      <% if @title.present? && @title_h1 && !custom_h1_page %>
+        <h1 class="<%= @title_class %>"><%= @title %></h1>
+      <% end %>
+      <% [ :error, :success, :notice ].each do |f| %>
+        <% if flash[f].present? %>
+          <div class="flash-<%= f %>"><%= flash[f] %></div>
+        <% end %>
+      <% end %>
+      <%= yield %>
+    </main>
+  <% end %>
+
+  <footer class="v2bio-footer">
+    <span><%= v2bio_t("footer.non_medical") %></span>
+    <nav>
+      <a href="/about"><%= v2bio_t("footer.norms") %></a>
+      <a href="/gate"><%= v2bio_t("footer.about_safety") %></a>
+      <%= link_to v2bio_t("footer.invite_tree"), users_tree_path %>
+      <a href="/invitations/request"><%= v2bio_t("footer.open_submit") %></a>
+      <%= link_to v2bio_t("footer.tags"), tags_path %>
+      <%= link_to v2bio_t("footer.mod_log"), moderations_path %>
+    </nav>
+  </footer>
+  <% end %>
+</body>
+</html>

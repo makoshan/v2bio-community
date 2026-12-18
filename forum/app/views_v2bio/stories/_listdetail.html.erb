@@ -1,0 +1,52 @@
+<%# locals: (story:) -%>
+<%
+  tag_names = story.tags.map(&:tag)
+  sig_label = if (tag_names & %w[semg eog eeg]).size > 1 || tag_names.include?("hci")
+    "MIX"
+  elsif tag_names.include?("eog")
+    "EOG"
+  elsif tag_names.include?("eeg")
+    "EEG"
+  else
+    "EMG"
+  end
+
+  post_type_key = if tag_names.include?("notebook")
+    "forum.type_note"
+  elsif story.title.to_s.end_with?("？", "?")
+    "forum.type_question"
+  else
+    "forum.type_discussion"
+  end
+
+  active_ts = story.last_comment_at || story.created_at
+  target_path = Routes.title_path(story)
+%>
+<li id="story_<%= story.short_id %>" data-shortid="<%= story.short_id %>"
+  class="story v2bio-story-row <%= story.current_upvoted? ? 'upvoted' : '' %> <%= story.is_deleted? ? 'deleted' : '' %>">
+  <div class="v2bio-row-main h-entry">
+    <h2 class="v2bio-row-title link h-cite">
+      <% if story.can_be_seen_by_user?(@user) %>
+        <a class="u-url" href="<%= target_path %>"><%= story.title %></a>
+      <% elsif story.is_gone? %>
+        [Story removed]
+      <% end %>
+    </h2>
+
+    <div class="v2bio-row-meta byline">
+      <span class="v2bio-sig-badge"><%= sig_label %></span>
+      <span class="v2bio-type-label"><%= v2bio_t(post_type_key) %></span>
+      <%= link_to "@#{story.user.username}", user_path(story.user), class: "u-author h-card" %>
+      <span>· <%= how_long_ago_label(active_ts) %></span>
+      <% if story.can_be_seen_by_user?(@user) %>
+        <%= render partial: "stories/tags", locals: { story: story } %>
+      <% end %>
+    </div>
+  </div>
+
+  <span class="comments_label">
+    <a class="v2bio-count" href="<%= target_path %>#discussion">
+      <%= v2bio_replies_label(story.comments_count) %>
+    </a>
+  </span>
+</li>

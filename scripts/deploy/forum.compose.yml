@@ -1,0 +1,41 @@
+name: v2bio
+services:
+  forum:
+    image: v2bio/forum-runtime:4.0.2
+    restart: unless-stopped
+    init: true
+    user: "${V2BIO_UID}:${V2BIO_GID}"
+    ports:
+      - "127.0.0.1:13421:3000"
+    environment:
+      HOME: /tmp
+      RAILS_ENV: production
+      RACK_ENV: production
+      RAILS_SERVE_STATIC_FILES: "1"
+      V2BIO_DOMAIN: v2bio.org
+      V2BIO_SSL: "true"
+      PRIMARY_DATABASE_URL: sqlite3:/opt/v2bio/data/sqlite/primary.sqlite3
+      CACHE_DATABASE_URL: sqlite3:/opt/v2bio/data/sqlite/cache.sqlite3
+      QUEUE_DATABASE_URL: sqlite3:/opt/v2bio/data/sqlite/queue.sqlite3
+      RACK_ATTACK_DATABASE_URL: sqlite3:/opt/v2bio/data/sqlite/rack_attack.sqlite3
+    volumes:
+      - "${V2BIO_LIVE}/release/forum:/opt/v2bio/forum:ro"
+      - "${V2BIO_LIVE}/release/wiki:/opt/v2bio/wiki:ro"
+      - "${V2BIO_LIVE}/release/forum/config/database.v2bio.yml:/opt/v2bio/forum/config/database.yml:ro"
+      - "${V2BIO_LIVE}/data/sqlite:/opt/v2bio/data/sqlite"
+      - "${V2BIO_LIVE}/data/run:/opt/v2bio/data/run:ro"
+      - "${V2BIO_LIVE}/data/assets:/opt/v2bio/forum/public/assets"
+      - "${V2BIO_LIVE}/data/forum-aliases/application.css:/opt/v2bio/forum/public/application.css"
+      - "${V2BIO_LIVE}/data/forum-aliases/application.js:/opt/v2bio/forum/public/application.js"
+      - "${V2BIO_LIVE}/data/forum-aliases/system-system.css:/opt/v2bio/forum/public/system-system.css"
+      - "${V2BIO_LIVE}/data/forum-log:/opt/v2bio/forum/log"
+      - "${V2BIO_LIVE}/data/forum-tmp:/opt/v2bio/forum/tmp"
+      - "${V2BIO_LIVE}/data/forum-storage:/opt/v2bio/forum/storage"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    logging:
+      options:
+        max-size: 10m
+        max-file: "3"

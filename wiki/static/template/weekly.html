@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Inlined head (no SSI): injected by Hakyll from static/include/inlined-head.html -->
+  $inlined-head$
+
+  <meta name="title" content="$title-escaped$">
+  <meta name="citation_title" content="$title-escaped$">
+  <meta name="og:title" content="$title-escaped$">
+  <meta name="twitter:title" content="$title-escaped$">
+  <meta name="generator" content="v2bio Bioelectric HCI Wiki">
+  <meta name="creator" content="v2bio Community">
+  $if(author)$
+  <meta name="author" content="$author$">
+  <meta name="citation_author" content="$author$">
+  $else$
+  <meta name="author" content="v2bio Community">
+  <meta name="citation_author" content="v2bio Community">
+  $endif$
+  <meta name="contact" content="/wiki-about/">
+  <link rel="index" title="v2bio Wiki homepage" href="/wiki/">
+  <link href="/rss" type="application/rss+xml" rel="alternate" title="RSS feed of v2bio Bioelectric HCI discussions and lab notebooks.">
+
+  <meta name="og:site" content="v2bio">
+  <meta name="og:type" content="article">
+  $if(description-escaped)$<meta name="description" content="$description-escaped$">
+  <meta name="og:description" content="$description-escaped$">$endif$
+  $if(thumbnail)$<meta property="og:image" content="$thumbnail$">
+  $if(thumbnail-text)$<meta property="og:image:alt" content="$thumbnail-text$">$endif$
+  $else$<meta property="og:image" content="/static/img/logo/logo-whitebg-large-border.png">
+  <meta property="og:image:alt" content="Default thumbnail: site logo.">$endif$
+  <meta property="og:image:height" content="$thumbnail-height$">
+  <meta property="og:image:width" content="$thumbnail-width$">
+  <meta property="gwern:thumbnail:css-classes" content="$thumbnail-css$">
+  $if(tags-plain)$<meta name="keywords" content="$tags-plain$">$endif$
+  <meta name="dc.date.issued" content="$created$">
+  $if(error404)$<meta name="robots" content="noindex, nofollow, nosnippet, nocache, noarchive">$endif$
+  <meta name="citation_publication_date" content="$created$">
+  <meta name="dcterms.modified" content="$modified$">
+  <link rel="schema.dcterms" href="https://www.dublincore.org/specifications/dublin-core/dcmi-terms/">
+  <meta name="dcterms.rights" content="CC BY-SA 4.0">
+  <link rel="canonical" href="$url$">
+  <meta name="citation_fulltext_html_url" content="$url$">
+  <meta name="og:url" content="$url$">
+  <meta name="page-body-classes" content="page-$safe-url$ $css-extension$">
+  <meta name="citation_fulltext_world_readable" content="">
+  <meta name="color-scheme" content="only light">
+
+  $if(author)$
+  <title>$title-plain$, by $author$ · v2bio Wiki</title>
+  $else$
+  <title>$title-plain$ · v2bio · Bioelectric HCI Wiki</title>
+  $endif$
+
+  <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64" href="/brand/v2bio-mark.ico">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/brand/v2bio-mark.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/brand/v2bio-touch.png">
+
+  <!-- CSS for JS-disabled users: ensure that NoScripters know what they are missing even if they jump to a section & miss the warning at top/bottom. -->
+  <noscript>
+    <style>
+      #markdownBody #noscript-warning-header {
+          position: fixed; /* sticky */
+          top: 6px; /* at top */
+          width: 58%;
+          z-index: 99; /* Make sure it is on top */
+          background-color: #f8f8f8; /* Set a solid background color so legible while positioned over text */
+          border-color: var(--GW-abstract-border-color); /* Make look like theme-toggle/admonitions a bit more */
+          border-width: 6px 6px 6px 6px;
+          border-style: double;
+      }
+      #markdownBody #noscript-warning-header p { margin: 10px; }
+      nav#navbar { padding-top: 160px; } /* avoid overlap with page header */
+    </style>
+  </noscript>
+  <link rel="stylesheet" href="/press/letterpress.css?v=3070c55f20db">
+  <link rel="stylesheet" href="/press/wiki.css?v=6fcca3f4ba0c">
+  <script defer src="/press/wiki.js"></script>
+$if(discussion-id)$<link rel="stylesheet" href="/press/article-comments.css">$endif$
+</head>
+
+<body class="page-$safe-url$ $css-extension$$page-created-recently$">
+  <!-- Inlined asset links (no SSI): injected by Hakyll from static/include/inlined-asset-links.html -->
+  $inlined-asset-links$
+
+  <header class="press-head press-wiki">
+  <div class="press-mast">
+    <a class="extract-not press-logo" href="/" aria-label="v2bio">v2bio<sup aria-hidden="true">∿</sup></a>
+    <div class="press-name"><strong data-en="Bioelectric HCI Community">生物电交互社区</strong><small>Bioelectric × Human Interface</small></div>
+    <div class="press-actions"><a class="extract-not" href="/en/" data-language>EN</a><a class="extract-not press-button" href="/stories/new" data-en="+ New discussion">+ 发起讨论</a></div>
+  </div>
+  <nav class="press-nav" aria-label="v2bio">
+    <a class="extract-not" href="/" data-en="Discussions">讨论</a><a class="extract-not" href="/wiki/" data-en="Wiki">知识库</a><a class="extract-not" href="/weekly/" data-en="Weekly">周刊与精译</a><a class="extract-not" href="/biohci/catalog/" data-en="Tool Catalog">工具目录</a>
+  </nav>
+</header>
+  <main>
+    <a id="skip-to-content-link" href="#markdownBody">Skip to main content</a>
+
+    <!-- 正文保留 Gwern 的目录、旁注和引文弹层。 -->
+
+
+    <article>
+
+      <header>
+        $if(weekly-cover)$
+        <div class="issue-heading"><img src="$weekly-cover$" width="840" height="540" fetchpriority="high" decoding="async" alt="">
+          <div><a class="issue-back extract-not" href="/weekly/" data-en="All issues">周刊目录</a>
+          <small>№ $weekly-number$$if(weekly-preview)$ · <span data-en="Preview">试读稿</span>$endif$</small>
+        $endif$
+        <h1>$title$</h1>
+        $if(weekly-cover)$</div></div>$endif$
+      </header>
+
+      $if(index)$ $else$
+      <div class="markdownBody" id="page-metadata">
+        $if(description)$<div class="page-description"><p>$description$</p></div>$endif$
+        <div class="page-metadata-fields">
+            $if(author)$<span class="page-author" title="Author of this page.">by: <em>$author$</em></span>$endif$
+            $if(date-range-HTML)$<span class="page-date-range">$date-range-HTML$</span>$endif$
+            $if(backlinks-yes)$<span class="page-backlinks"><a class="backlinks" href="#backlinks" title="Reverse citations/backlinks for this page (the list of other pages which link to this page)." data-link-icon="arrows-pointing-inwards-to-dot" data-link-icon-type="svg">backlinks</a></span>$endif$
+            $if(similars-yes)$<span class="page-similars"><a class="similars" data-link-icon="≈" data-link-icon-type="text" href="#similars" title="Similar links for this link (by text embedding).">similar</a></span>$endif$
+            $if(linkbib-yes)$<span class="page-link-bibliography"><a class="link-bibliography" href="#link-bibliography" data-link-icon="bibliography" data-link-icon-type="svg" title="Bibliography of links cited in this page (forward citations).">bibliography</a></span>$endif$
+        </div>
+      </div>
+      $endif$
+
+      $body$
+
+      $if(index)$ $else$
+      <noscript><div id="noscript-warning-footer" class="admonition error" title="Warning to NoScript Users"><div class="admonition-title"><p>[<strong>Error</strong>: JavaScript disabled.]</p></div> <p>[Backlinks, similar links, and the bibliography require JS enabled to load.]</p></div></noscript>
+      $if(backlinks-yes)$<section id="backlinks-section" class="level1">
+        <h1><a href="#backlinks-section" title="Link to section: § 'Backlinks'">Backlinks</a></h1>
+        <a id="backlinks" href="/metadata/annotation/backlink/$escaped-url$" title="Reverse citations/backlinks for this page (the list of other pages which link to this page)." class="backlinks include-strict collapsible" data-link-icon="arrows-pointing-inwards-to-dot" data-link-icon-type="svg">[Backlinks (what links here)]</a>
+      </section>$endif$
+      $if(similars-yes)$<section id="similars-section" class="level1">
+        <h1><a href="#similars-section" title="Link to section: § 'Similar Links'">Similar Links</a></h1>
+        <a id="similars" href="/metadata/annotation/similar/$escaped-url$" title="Similar links for this link (by text embedding). Lazily-transcluded version at footer of page for easier scrolling." class="similars include-strict collapsible" data-link-icon="≈" data-link-icon-type="text">[Similar links by topic]</a>
+        </section>$endif$
+      $if(linkbib-yes)$<section id="link-bibliography-section" class="level1 collapse">
+        <h1 class="collapse"><a href="#link-bibliography-section" title="Link to section: § 'Bibliography'">Bibliography</a></h1> <!-- NOTE: In theory, '.collapse' on a '<h1>' is redundant with the '<section>'; but added to parallel Pandoc-generated headers which set all attributes/classes on both. -->
+        <a id="link-bibliography" href="/metadata/annotation/link-bibliography/$escaped-url$" title="Bibliography of links cited in this page (forward citations). Lazily-transcluded version at footer of page for easier scrolling." class="include-even-when-collapsed link-bibliography" data-link-icon="bibliography" data-link-icon-type="svg">[Bibliography of links/references used in page]</a>
+          </section>$endif$
+      $endif$
+      </div> <!-- NOTE: unmatched, because it closes the opening div from the hakyll.hs $$body$$ Pandoc template -->
+
+    $partial("static/template/article-comments.html")$
+    </article>
+
+  </main>
+  $if(placeholder)$ $else$
+  <footer class="v2bio-footer press-wiki-footer">
+  <span>v2bio　/　Bioelectric × Human Interface</span>
+  <nav aria-label="v2bio"><a class="extract-not" href="/search" data-en="Search">搜索</a>
+    <a class="extract-not" href="/wiki-about/#safety-gate" data-en="About &amp; safety">关于与安全门禁</a>
+    <a class="extract-not" href="/invitations/request" data-en="Submit a first post">公开投稿</a></nav>
+</footer>
+  $endif$
+
+
+  <script src="/v2bio-hover.js" defer></script>
+  $if(error404)$<script src="/static/js/404-guesser.js" defer></script>$endif$
+  $if(placeholder)$<script>GW.refMappingFileVersion = "$refMapTimestamp$";</script>$endif$
+</body>
+</html>
